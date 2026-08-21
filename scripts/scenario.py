@@ -205,8 +205,80 @@ def extra(ctx) -> dict:
               "model": stats.get("model"),
               "example": example[0] if example else None}
     return {"scorecard.json": scorecard, "tiebreak.json": prompt,
+            "try_examples.json": try_examples(),
             "bands.json": {"pairs": scatter,
                            "cutoffs": _cutoffs()}}
+
+
+TRY_EXAMPLE_SQL = """
+with sides as (
+    select
+        cast(company_id as varchar) as id, company_name as name, address,
+        city, state, zip, phone_number as phone, website
+    from main.stg_company
+    union all
+    select
+        record_key, company_name,
+        trim(coalesce(address_1, '') || ' ' || coalesce(address_2, '')
+             || ' ' || coalesce(address_3, '')),
+        city, state, zip, primary_phone_number, website
+    from main.stg_purchased_company
+),
+
+ranked as (
+    select
+        band.pair_key, band.pair_band, band.band_reason,
+        band.name_sim, band.addr_sim,
+        a.name as a_name, a.address as a_address, a.city as a_city,
+        a.state as a_state, a.zip as a_zip, a.phone as a_phone,
+        a.website as a_website,
+        b.name as b_name, b.address as b_address, b.city as b_city,
+        b.state as b_state, b.zip as b_zip, b.phone as b_phone,
+        b.website as b_website,
+        row_number() over (
+            partition by band.pair_band, a.name, b.name
+            order by band.addr_sim, band.pair_key) as dedupe_rank,
+        row_number() over (
+            partition by band.pair_band
+            order by band.addr_sim, band.pair_key) as band_rank
+    from main.trn_pair_band as band
+    inner join sides as a on a.id = band.record_key
+    inner join sides as b on b.id = band.matched_id
+)
+
+select * exclude (dedupe_rank, band_rank)
+from ranked
+where dedupe_rank = 1 and band_rank <= ?
+order by case pair_band when 'review' then 0 when 'auto_duplicate' then 1 else 2 end,
+         addr_sim, pair_key
+"""
+
+
+def try_examples(per_band: int = 3) -> dict:
+    """Real pairs to prefill the "try two records" widget on the page.
+
+    The widget recomputes the whole matcher in the browser, so it needs whole
+    records rather than the scores. One example per shape, the review band
+    first, and inside a band the pair whose address agrees least: that is the
+    one the scores are furthest from settling.
+    """
+    con = duckdb.connect(str(DB), read_only=True)
+    cur = con.execute(TRY_EXAMPLE_SQL, [per_band])
+    columns = [d[0] for d in cur.description]
+    rows = [dict(zip(columns, row)) for row in cur.fetchall()]
+    con.close()
+    side = lambda row, p: {  # noqa: E731 - one shape, both sides
+        "name": row[f"{p}_name"], "address": row[f"{p}_address"],
+        "city": row[f"{p}_city"], "state": row[f"{p}_state"],
+        "zip": row[f"{p}_zip"], "phone": row[f"{p}_phone"],
+        "website": row[f"{p}_website"]}
+    return {
+        "aliases": (ROOT / "seeds" / "company_name_aliases.csv").read_text(),
+        "pairs": [{"pair_key": row["pair_key"], "band": row["pair_band"],
+                   "band_reason": row["band_reason"],
+                   "label": f"{row['a_name']} vs {row['b_name']}",
+                   "a": side(row, "a"), "b": side(row, "b")} for row in rows],
+    }
 
 
 def _cutoffs() -> list[dict]:

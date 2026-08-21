@@ -19,6 +19,9 @@ Rules of the road:
     latency, so any verdict on the page can be traced back to the call.
   * answers are cached by pair_key + prompt_version. Re-running a load does
     not re-ask, so a run stays inside the free-runner budget.
+  * --pair answers one pair typed on the page and writes only
+    docs/data/try_verdict.json. Same prompt, same model, same parser, and it
+    touches neither the seed nor the demo's queue state.
 
 env: OLLAMA_URL (default http://localhost:11434), OLLAMA_MODEL (qwen2.5:3b)
 """
@@ -28,6 +31,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -40,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "scenario.duckdb"
 SEED_FILE = ROOT / "seeds" / "llm_verdict.csv"
 STATS_FILE = ROOT / "state" / "tiebreak_last.json"
+TRY_FILE = ROOT / "docs" / "data" / "try_verdict.json"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 VERDICTS = ("duplicate", "new", "needs_human")
@@ -213,11 +218,62 @@ def review_pairs() -> list[dict]:
     return pairs
 
 
+def url_domain(value) -> str:
+    """macros/normalize.sql url_domain, so a typed website reads like a seeded one."""
+    text = re.sub(r"^https?://", "", str(value or "").strip().lower())
+    text = re.sub(r"^www[.]", "", text)
+    return re.sub(r"[/?#].*$", "", text)
+
+
+def pair_of(record_a: dict, record_b: dict) -> dict:
+    """Two loose records in the page's shape, in the shape build_prompt wants."""
+    return {
+        "pair_key": "try", "company_name": record_a.get("name"),
+        "address_1": record_a.get("address"), "city": record_a.get("city"),
+        "state": record_a.get("state"), "zip": record_a.get("zip"),
+        "phone_a": record_a.get("phone"), "domain_a": url_domain(record_a.get("website")),
+        "matched_name": record_b.get("name"), "matched_address": record_b.get("address"),
+        "matched_city": record_b.get("city"), "matched_state": record_b.get("state"),
+        "matched_zip": record_b.get("zip"), "phone_b": record_b.get("phone"),
+        "domain_b": url_domain(record_b.get("website")),
+    }
+
+
+def try_pair(raw_a: str, raw_b: str, timeout: int) -> None:
+    """Answer one pair typed on the page and publish it. Nothing else moves.
+
+    Same prompt, same model, same parser as the pipeline. It writes only
+    docs/data/try_verdict.json: no seed, no warehouse, no queue state, so a
+    visitor's question cannot change what the demo shows.
+    """
+    record_a, record_b = json.loads(raw_a), json.loads(raw_b)
+    pair = pair_of(record_a, record_b)
+    print(f"[tiebreak] one pair · model {OLLAMA_MODEL} · prompt {PROMPT_VERSION}")
+    answer = ask(pair, timeout)
+    verdict = {
+        "verdict": answer["verdict"], "confidence": answer["confidence"],
+        "reason": answer["reason"], "model": OLLAMA_MODEL,
+        "prompt_version": PROMPT_VERSION, "latency_ms": answer["latency_ms"],
+        "tok_per_s": answer["tok_per_s"], "record_a": record_a, "record_b": record_b,
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    TRY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    TRY_FILE.write_text(json.dumps(verdict, indent=1) + "\n")
+    print(f"  {answer['verdict']} ({answer['confidence']}) "
+          f"{answer['latency_ms']}ms · {answer['reason']}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--timeout", type=int, default=90)
     ap.add_argument("--action", default="load_next")
+    ap.add_argument("--pair", nargs=2, metavar=("RECORD_A", "RECORD_B"),
+                    help="two JSON records: answer just this pair and publish it")
     args = ap.parse_args()
+
+    if args.pair:
+        try_pair(args.pair[0], args.pair[1], args.timeout)
+        return
 
     if args.action == "reset":
         write_seed([])

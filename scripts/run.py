@@ -9,8 +9,9 @@ source_file and row_num (together they make record_key), and rewrites the seed
 from every file loaded so far. Rebuilding rather than appending is what makes a
 re-run safe: the seed is a pure function of the state file.
 
-  --action load_next   stage the next file in the queue (default)
-  --action reset       clear the queue and empty the seed
+  --action load_next     stage the next file in the queue (default)
+  --action reset         clear the queue and empty the seed
+  --action tiebreak_pair a page visitor asked about one pair. Nothing lands.
 
 The landing seed and its columns are declared in docs/scenario.json, so the
 seed, the record keys, and the stage model all follow from one list.
@@ -52,8 +53,15 @@ def write_seed(loaded: list[str]) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--action", default="load_next", choices=["load_next", "reset"])
+    ap.add_argument("--action", default="load_next",
+                    choices=["load_next", "reset", "tiebreak_pair"])
     args = ap.parse_args()
+
+    if args.action == "tiebreak_pair":
+        # scripts/tiebreak.py --pair answers it. No file is landed and the
+        # queue keeps whatever state it had.
+        print("[skip] tiebreak_pair lands nothing")
+        return
 
     loaded = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else []
 

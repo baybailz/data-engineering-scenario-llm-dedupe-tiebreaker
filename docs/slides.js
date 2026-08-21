@@ -36,9 +36,41 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .bullets{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
   .bullets li{font-size:14px;color:var(--ink2)}
   .bullets b{color:var(--ink)}
+  .trygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:14px;padding:16px 20px}
+  .tryform{display:grid;gap:6px}
+  .tryform label{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:10px}
+  .tryform label span{font-size:11.5px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+  .tryform input{width:100%;font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;
+    border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+  .tryform input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .trypick{font:inherit;font-size:12.5px;padding:5px 8px;border-radius:8px;
+    border:1px solid var(--border);background:var(--surface);color:var(--ink2)}
+  .trykeys{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1fr) 20px;
+    gap:3px 14px;align-items:center;padding:14px 20px;border-top:1px solid var(--border)}
+  .trykeys .kh{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .trykeys .kk,.trykeys .kv{font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow-wrap:anywhere}
+  .trykeys .kk{color:var(--ink3)}
+  .trykeys .kv{color:var(--ink)}
+  .trykeys .keq{color:var(--good);text-align:center}
+  .tryrow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;
+    padding:13px 20px;border-top:1px solid var(--border)}
+  .tryrow .lbl{font-size:11.5px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+  .sig{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 9px;
+    font-family:'JetBrains Mono',monospace;border:1px solid var(--border);border-radius:999px;
+    color:var(--ink3);background:var(--surface2)}
+  .sig.on{color:var(--good);background:var(--good-soft);border-color:var(--good-line)}
+  .trysay{padding:12px 20px;border-top:1px solid var(--border);color:var(--ink2);
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow-wrap:anywhere}
+  .vcard{margin:14px 20px 4px;padding:14px 16px;border:1px solid var(--border);
+    border-radius:12px;background:var(--surface2)}
+  .vhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .vreason{margin-top:9px;font-size:13.5px;color:var(--ink)}
+  .vmeta{margin-top:7px;font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+  .tryrow .hint,.vcard .lbl{color:var(--ink3);font-size:12px}
+  .tryrow .spacer{flex:1}
 </style>`);
 
-let BANDS = null, TB = null, SC = null;
+let BANDS = null, TB = null, SC = null, EX = null;
 const grab = (name, set) => fetch(`data/${name}?t=${Date.now()}`, {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null).then(d => {set(d); S.render();}).catch(() => {});
 /* Re-fetched after every run: panels.js calls this from afterRun, since the
@@ -47,6 +79,7 @@ window.reloadScenarioData = () => {
   grab('bands.json', d => BANDS = d);
   grab('tiebreak.json', d => TB = d);
   grab('scorecard.json', d => SC = d);
+  grab('try_examples.json', d => {EX = d; useExamples();});
 };
 window.reloadScenarioData();
 
@@ -80,6 +113,243 @@ function bandScatter(){
     ${ticks}${dots}
     <text class="bandlbl" x="${(W + L) / 2}" y="${H - 4}" text-anchor="middle">name similarity</text>
   </svg>`;
+}
+
+/* ---- "try two records": the matcher in the browser ---- */
+/* docs/tryit.js is the port of macros/normalize.sql, trn_scored_pairs.sql and
+   trn_pair_band.sql. It is a separate file so it can be run outside a browser
+   and diffed against DuckDB; the shell only loads slides.js and panels.js, so
+   this pulls it in the same way the payloads above are pulled. */
+(function loadRules(){
+  const tag = document.createElement('script');
+  tag.src = 'tryit.js';
+  tag.onload = () => {useExamples(); S.render();};
+  document.head.appendChild(tag);
+})();
+
+const WEBLLM_CDN = 'https://esm.run/@mlc-ai/web-llm@0.2.84';
+const WEBLLM_MODEL = 'Qwen2.5-0.5B-Instruct-q4f16_1-MLC';
+const WEBLLM_SIZE = '~280 MB';
+const BLANK = {name: '', address: '', city: '', state: '', zip: '', phone: '', website: ''};
+const TRY_FIELDS = [['name', 'company'], ['address', 'address'], ['city', 'city'],
+                    ['state', 'state'], ['zip', 'zip'], ['phone', 'phone'],
+                    ['website', 'website']];
+const BAND_BADGE = {auto_duplicate: 'b-dup', auto_new: 'b-new', review: 'b-hold',
+                    not_a_candidate: 'b-crm'};
+let TRY = {a: {...BLANK}, b: {...BLANK}, pick: '', verdict: null, status: '', engine: null};
+
+/* The aliases the stage models join on, shipped with the examples so the
+   browser normalises names the same way the warehouse does. */
+function useExamples(){
+  if (!window.TRYIT || !EX) return;
+  TRYIT.setAliases(EX.aliases || '');
+  const first = (EX.pairs || [])[0];
+  if (first && !TRY.pick) {TRY.a = clean(first.a); TRY.b = clean(first.b); TRY.pick = first.pair_key;}
+}
+const clean = rec => Object.fromEntries(TRY_FIELDS.map(([f]) => [f, rec[f] ?? '']));
+const cutoffs = () => BANDS?.cutoffs || EX?.cutoffs || [];
+
+const tryForm = (side, title) => `<div class="reccard"><h4>${title}</h4>
+  <div class="tryform">${TRY_FIELDS.map(([field, label]) => `<label><span>${label}</span>
+    <input class="tryin" data-side="${side}" data-field="${field}" spellcheck="false"
+      value="${S.esc(TRY[side][field] ?? '')}"></label>`).join('')}</div></div>`;
+
+function tryPicker(){
+  const groups = ['review', 'auto_duplicate', 'auto_new'];
+  const options = groups.map(group => {
+    const items = (EX.pairs || []).filter(p => p.band === group);
+    return items.length ? `<optgroup label="${group}">${items.map(p =>
+      `<option value="${S.esc(p.pair_key)}"${p.pair_key === TRY.pick ? ' selected' : ''}
+        >${S.esc(p.label)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  return `<select class="trypick" id="tryPick" aria-label="swap in an example pair">
+    <option value="">swap in an example…</option>${options}</select>`;
+}
+
+/* The match keys, side by side, as the stage models would write them. */
+function keyRows(result){
+  const rows = [['name_match', 'name_match'], ['address_norm', 'address_norm'],
+                ['street_num', 'street_num'], ['zip5', 'zip5'],
+                ['city_norm', 'city_norm'], ['phone10', 'phone10'],
+                ['web_domain', 'web_domain']];
+  const show = v => v == null || v === '' ? '∅' : S.esc(v);
+  return `<div class="trykeys"><div class="kh">match key</div><div class="kh">A</div>
+    <div class="kh">B</div><div class="kh"></div>
+    ${rows.map(([label, key]) => {
+      const left = result.a[key], right = result.b[key];
+      const agree = left != null && left !== '' && left === right;
+      return `<div class="kk">${label}</div><div class="kv">${show(left)}</div>
+        <div class="kv">${show(right)}</div><div class="keq">${agree ? '=' : ''}</div>`;
+    }).join('')}</div>`;
+}
+
+const sig = (label, on) => `<span class="sig${on ? ' on' : ''}">${label}</span>`;
+
+function tryOutHtml(){
+  const result = TRYIT.evaluate(TRY.a, TRY.b, cutoffs());
+  const band = result.pair_band;
+  return keyRows(result)
+    + `<div class="tryrow"><span class="lbl">name_sim</span>${S.meter(result.name_sim)}
+        <span class="lbl">addr_sim</span>${S.meter(result.addr_sim)}
+        <span class="spacer"></span>${S.badge(band, BAND_BADGE[band] || 'b-crm')}</div>
+       <div class="tryrow">
+        ${sig('blocking key', result.is_candidate)}${sig('zip5', result.zip_match)}
+        ${sig('city + state', result.city_match)}${sig('street number', result.street_match)}
+        ${sig('phone', result.phone_match)}${sig('domain', result.domain_match)}
+        ${sig('rules say duplicate', result.match_class === 'duplicate')}</div>
+       <div class="trysay">${S.esc(TRYIT.sentence(result))}</div>`;
+}
+
+/* The ask, and who does the asking. Only the review band is ever asked: that
+   is the whole rule, and it holds here as well as on the runner. */
+function tryAskHtml(){
+  const result = TRYIT.evaluate(TRY.a, TRY.b, cutoffs());
+  if (result.pair_band !== 'review') {
+    return `<div class="tryrow"><span class="hint">The model is never asked.
+      ${result.is_candidate ? 'The rules settle this pair' : 'No blocking key agrees, so the pair is never scored'}
+      · <span class="mono">${S.esc(result.band_reason)}</span>.</span></div>`;
+  }
+  const busy = TRY.status && !TRY.verdict;
+  const ci = S.token()
+    ? `<button class="btn btn-primary" data-try-ci ${busy ? 'disabled' : ''}>Ask the model on CI
+        <span class="arr">→</span></button>`
+    : '';
+  return `<div class="tryrow">${ci}
+      <button class="btn btn-ghost" data-try-browser ${busy ? 'disabled' : ''}>Run a small model in your
+        browser (${WEBLLM_SIZE})</button>
+      <span class="hint">${S.token()
+        ? `CI runs ${S.esc(TB?.model || 'qwen2.5:3b')} on the runner and commits the answer.`
+        : 'Nothing downloads until you press it.'}</span></div>
+    ${TRY.status ? `<div class="trysay">${S.esc(TRY.status)}</div>` : ''}
+    ${TRY.verdict ? verdictCard(TRY.verdict) : ''}`;
+}
+
+const VB = {duplicate: 'b-dup', new: 'b-new', needs_human: 'b-hold'};
+function verdictCard(v){
+  return `<div class="vcard"><div class="vhead">
+      ${S.badge(v.verdict, VB[v.verdict] || 'b-crm')}${S.meter(v.confidence)}
+      <span class="spacer"></span><span class="lbl">${S.esc(v.source)}</span></div>
+    <div class="vreason">${S.esc(v.reason)}</div>
+    <div class="vmeta">${S.esc(v.model)} · ${S.esc(v.latency_ms)} ms · prompt
+      ${S.esc(v.prompt_version || '—')}${v.at ? ` · ${S.esc(v.at)}` : ''}</div></div>`;
+}
+
+function tryWidget(){
+  if (!window.TRYIT || !EX) {
+    return `<div class="card"><div class="empty">The matcher is still loading.</div></div>`;
+  }
+  return `<div class="card" id="tryWidget">
+    <div class="cardhead"><h2>Two records</h2>
+      <span class="hint">normalised, scored and banded in this page · cutoffs from
+        <span class="mono">seeds/match_band.csv</span> · ${TRYIT.aliasCount()} aliases</span>
+      <span class="spacer"></span>${tryPicker()}</div>
+    <div class="trygrid">${tryForm('a', 'Record A')}${tryForm('b', 'Record B')}</div>
+    <div id="tryOut">${tryOutHtml()}</div>
+    <div id="tryAsk">${tryAskHtml()}</div>
+    <div class="loadbar"><span class="hint"><span class="mono">docs/tryit.js</span> is a port of
+      <span class="mono">macros/normalize.sql</span>, <span class="mono">trn_scored_pairs.sql</span>
+      and <span class="mono">trn_pair_band.sql</span>. It agrees with DuckDB to the last decimal on
+      every pair the pipeline has scored.</span></div>
+  </div>`;
+}
+
+/* Repaint the answer without touching the inputs, so typing keeps its caret. */
+function paintTry(){
+  const out = document.getElementById('tryOut'), ask = document.getElementById('tryAsk');
+  if (!out || !ask || !window.TRYIT) return;
+  out.innerHTML = tryOutHtml();
+  ask.innerHTML = tryAskHtml();
+}
+const setStatus = text => {TRY.status = text; paintTry();};
+
+document.addEventListener('input', event => {
+  const input = event.target.closest('.tryin');
+  if (!input) return;
+  TRY[input.dataset.side][input.dataset.field] = input.value;
+  TRY.verdict = null; TRY.status = '';
+  paintTry();
+});
+document.addEventListener('change', event => {
+  if (!event.target.closest('#tryPick')) return;
+  const pair = (EX?.pairs || []).find(p => p.pair_key === event.target.value);
+  if (!pair) return;
+  TRY = {...TRY, a: clean(pair.a), b: clean(pair.b), pick: pair.pair_key,
+         verdict: null, status: ''};
+  S.render();
+});
+document.addEventListener('click', event => {
+  if (event.target.closest('[data-try-ci]')) askOnCI();
+  else if (event.target.closest('[data-try-browser]')) askInBrowser();
+});
+
+/* Path 1: the owner dispatches the real workflow. Same script, same model, one
+   pair. The run writes docs/data/try_verdict.json and nothing else. */
+async function askOnCI(){
+  if (S.running) return;
+  setStatus('Dispatching tiebreak_pair…');
+  await S.runPipeline('tiebreak_pair', {record_a: JSON.stringify(TRY.a),
+                                        record_b: JSON.stringify(TRY.b)});
+  const published = await fetchVerdict();
+  if (!published) {setStatus('The run finished but no verdict was published.'); return;}
+  TRY.verdict = {...published, source: `${published.model} on the CI runner`};
+  setStatus('');
+}
+
+async function fetchVerdict(){
+  const name = 'try_verdict.json';
+  if (S.token()) {
+    const response = await fetch(
+      `https://api.github.com/repos/${S.CFG.repo}/contents/docs/data/${name}?ref=main`,
+      {headers: {Accept: 'application/vnd.github.raw+json',
+                 Authorization: `Bearer ${S.token()}`}}).catch(() => null);
+    if (response?.ok) return response.json();
+  }
+  const response = await fetch(`data/${name}?t=${Date.now()}`, {cache: 'no-store'})
+    .catch(() => null);
+  return response?.ok ? response.json() : null;
+}
+
+/* Path 2: no token, no runner. A 0.5B model in the visitor's own browser, on
+   the same prompt and through the same parser. It is a smaller model than the
+   pipeline's and the card says so. */
+async function askInBrowser(){
+  if (!navigator.gpu) {
+    setStatus('This browser has no WebGPU, so the model cannot run here. '
+      + 'The dim_llm_verdict tab has every verdict the pipeline has already given.');
+    return;
+  }
+  if (!TB?.template) {setStatus('The prompt has not been published yet.'); return;}
+  try {
+    setStatus(`Loading ${WEBLLM_MODEL}…`);
+    const webllm = await import(WEBLLM_CDN);
+    if (!TRY.engine) {
+      TRY.engine = await webllm.CreateMLCEngine(WEBLLM_MODEL, {
+        initProgressCallback: report => setStatus(report.text || 'Loading…'),
+      });
+    }
+    setStatus('Asking…');
+    const prompt = TRYIT.buildPrompt(TB.template, TRY.a, TRY.b);
+    const started = performance.now();
+    let answer = null;
+    for (let attempt = 0; attempt < 2 && !answer; attempt++) {
+      const reply = await TRY.engine.chat.completions.create({
+        messages: [{role: 'user', content: prompt}],
+        temperature: 0, max_tokens: 160, response_format: {type: 'json_object'},
+      });
+      answer = TRYIT.parseVerdict(reply.choices?.[0]?.message?.content ?? '');
+    }
+    // The same shrug the pipeline records when the answer is unusable twice.
+    answer = answer || {verdict: 'needs_human', confidence: 0,
+                        reason: 'the model did not return a usable verdict twice running'};
+    TRY.verdict = {...answer, model: WEBLLM_MODEL,
+                   prompt_version: TB.version, latency_ms: Math.round(performance.now() - started),
+                   source: `Qwen2.5-0.5B in your browser (the CI pipeline uses ${TB.model || 'qwen2.5:3b'})`};
+    setStatus('');
+  } catch (err) {
+    // WebGPU failures come back as a paragraph. One line is the whole message.
+    const first = String(err?.message || err).split('. ')[0];
+    setStatus(`Could not run the model here: ${first.slice(0, 140)}.`);
+  }
 }
 
 window.SLIDES = [
@@ -225,6 +495,15 @@ window.SLIDES = [
         <li><b>Every verdict is stored with its reason.</b> Confidence, model tag, prompt version
           and latency go with it.</li>
       </ul>`;}},
+
+  {id:'tryit', kicker:'THE HARD PART · TRY IT', render(){
+    return `<h2>Try two records</h2>
+      <p class="lead">The rules run here, in this page: the same normalisation, the same
+        Jaro-Winkler, the same blocking keys, and the cutoffs read from
+        ${m('seeds/match_band.csv')}. Type over a field and watch the band move. Only a pair
+        that lands in ${m('review')} can be asked, and then either the pipeline answers it on
+        the runner or a 0.5B model answers it in your browser.</p>
+      ${tryWidget()}`;}},
 
   {id:'scorecard', kicker:'THE RESULT · THE SCORECARD', render(){
     if (!SC) return `<h2>The scorecard</h2>${notYet('The scorecard')}`;
