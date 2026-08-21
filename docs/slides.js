@@ -477,8 +477,8 @@ window.SLIDES = [
         `${e.model} · format: json · temperature 0`, `prompt ${e.prompt_version}`,
         answer, 'sql', 0)}</div>
       <p class="lead" style="margin-top:14px">That answer is a row in ${m('dim_llm_verdict')}
-        before it is a status anywhere. The reason ships with it, so the verdict on the
-        dimension is traceable to the sentence that produced it.</p>`;}},
+        before it is a status anywhere. The reason ships with it, so every status traces back
+        to the sentence that produced it.</p>`;}},
 
   {id:'prompt', kicker:'THE HARD PART · THE PROMPT', render(){
     if (!TB?.template) return `<h2>The prompt</h2>${notYet('The prompt')}`;
@@ -532,6 +532,6 @@ window.SLIDES = [
         ${SC.true_positive} and got ${SC.false_positive + SC.false_negative} pairs wrong.</p>
       <p class="lead"><b>${SC.review_pairs} labelled pairs is a golden set, not a benchmark.</b>
         A perfect score means the band is narrow. The model abstains on
-        ${Math.round((SC.needs_human_rate || 0) * 100)}% of it: those records are held, not
-        guessed at. Matching is still the rules' job.</p>`;}},
+        ${Math.round((SC.needs_human_rate || 0) * 100)}% of it. Matching is still the
+        rules' job.</p>`;}},
 ];
