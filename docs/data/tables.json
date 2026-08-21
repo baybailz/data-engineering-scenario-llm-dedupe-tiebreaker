@@ -12,7 +12,7 @@
    "primary_contact": "Mike Jones",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 1,
@@ -26,7 +26,7 @@
    "primary_contact": "Jane Smith",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 3,
@@ -40,7 +40,7 @@
    "primary_contact": "Ana Ruiz",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 4,
@@ -54,7 +54,7 @@
    "primary_contact": "Sam Carter",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 5,
@@ -68,7 +68,7 @@
    "primary_contact": "Priya Patel",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 6,
@@ -82,7 +82,7 @@
    "primary_contact": null,
    "source": "list_a.csv",
    "source_record_key": "list_a-006",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   },
   {
    "company_id": 7,
@@ -96,7 +96,49 @@
    "primary_contact": null,
    "source": "list_a.csv",
    "source_record_key": "list_a-007",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.892000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
+  },
+  {
+   "company_id": 8,
+   "company_name": "Sunrise Bakery",
+   "address": "77 Marietta St NW",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "phone_number": "(404) 555-0161",
+   "website": "sunrisebakeryatl.com",
+   "primary_contact": null,
+   "source": "list_b.csv",
+   "source_record_key": "list_b-005",
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
+  },
+  {
+   "company_id": 9,
+   "company_name": "Rockdale Paper Supply",
+   "address": "1100 Sigman Road",
+   "city": "Conyers",
+   "state": "GA",
+   "zip": "30012",
+   "phone_number": "(770) 555-0128",
+   "website": "rockdalepaper.com",
+   "primary_contact": null,
+   "source": "list_b.csv",
+   "source_record_key": "list_b-007",
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
+  },
+  {
+   "company_id": 10,
+   "company_name": "Home Depot",
+   "address": "3535 Peachtree Rd NE",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30326",
+   "phone_number": "(404) 555-0166",
+   "website": "homedepot.com",
+   "primary_contact": null,
+   "source": "list_b.csv",
+   "source_record_key": "list_b-008",
+   "dbt_run_timestamp": "2026-08-21 20:05:10.305000+00:00"
   }
  ],
  "dim_record_status": [
@@ -118,7 +160,7 @@
    "review_pairs": 0,
    "matched_id": "1",
    "matched_name": "7-Eleven",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-002",
@@ -138,7 +180,7 @@
    "review_pairs": 0,
    "matched_id": "1",
    "matched_name": "7-Eleven",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-003",
@@ -158,7 +200,7 @@
    "review_pairs": 0,
    "matched_id": "1",
    "matched_name": "7-Eleven",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-004",
@@ -178,7 +220,7 @@
    "review_pairs": 4,
    "matched_id": null,
    "matched_name": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-005",
@@ -198,7 +240,7 @@
    "review_pairs": 0,
    "matched_id": "2",
    "matched_name": "Home Depot",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-006",
@@ -218,7 +260,7 @@
    "review_pairs": 0,
    "matched_id": null,
    "matched_name": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-007",
@@ -238,7 +280,7 @@
    "review_pairs": 0,
    "matched_id": null,
    "matched_name": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   },
   {
    "record_key": "list_a-008",
@@ -258,7 +300,167 @@
    "review_pairs": 1,
    "matched_id": "4",
    "matched_name": "Chick-fil-A",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.182000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": null,
+   "website": null,
+   "primary_phone_number": "404-555-0100",
+   "phone10": "4045550100",
+   "status": "duplicate_of_crm",
+   "decided_by": "rules",
+   "review_pairs": 1,
+   "matched_id": "1",
+   "matched_name": "7-Eleven",
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-002",
+   "source_file": "list_b",
+   "company_name": "Home Depot #123",
+   "address_1": "2455 Paces Ferry Rd SE",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30339",
+   "website": null,
+   "primary_phone_number": "770.433.8211",
+   "phone10": "7704338211",
+   "status": "duplicate_of_crm",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": "2",
+   "matched_name": "Home Depot",
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-003",
+   "source_file": "list_b",
+   "company_name": "Piedmont Coffee",
+   "address_1": "500 10th St NW",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30318",
+   "website": "www.piedmontcoffee.com",
+   "primary_phone_number": null,
+   "phone10": null,
+   "status": "duplicate_cross_file",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": "list_a-006",
+   "matched_name": "Piedmont Coffee Co",
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-004",
+   "source_file": "list_b",
+   "company_name": "Delta Airlines",
+   "address_1": "1030 Delta Blvd",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30354",
+   "website": "delta.com",
+   "primary_phone_number": "404-715-2600",
+   "phone10": "4047152600",
+   "status": "duplicate_of_crm",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": "3",
+   "matched_name": "Delta Air Lines",
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-005",
+   "source_file": "list_b",
+   "company_name": "Sunrise Bakery",
+   "address_1": "77 Marietta St NW",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "website": "sunrisebakeryatl.com",
+   "primary_phone_number": "404-555-0161",
+   "phone10": "4045550161",
+   "status": "new",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": null,
+   "matched_name": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-006",
+   "source_file": "list_b",
+   "company_name": "Sunrise Bakery LLC",
+   "address_1": "77 Marietta Street NW",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "website": null,
+   "primary_phone_number": "404-555-0161",
+   "phone10": "4045550161",
+   "status": "duplicate_within_file",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": "list_b-005",
+   "matched_name": "Sunrise Bakery",
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-007",
+   "source_file": "list_b",
+   "company_name": "Rockdale Paper Supply",
+   "address_1": "1100 Sigman Road",
+   "address_2": null,
+   "address_3": null,
+   "city": "Conyers",
+   "state": "GA",
+   "zip": "30012",
+   "website": "rockdalepaper.com",
+   "primary_phone_number": "770-555-0128",
+   "phone10": "7705550128",
+   "status": "new",
+   "decided_by": "rules",
+   "review_pairs": 0,
+   "matched_id": null,
+   "matched_name": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
+  },
+  {
+   "record_key": "list_b-008",
+   "source_file": "list_b",
+   "company_name": "Home Depot",
+   "address_1": "3535 Peachtree Rd NE",
+   "address_2": null,
+   "address_3": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30326",
+   "website": "homedepot.com",
+   "primary_phone_number": "404-555-0166",
+   "phone10": "4045550166",
+   "status": "new",
+   "decided_by": "human",
+   "review_pairs": 3,
+   "matched_id": null,
+   "matched_name": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.456000+00:00"
   }
  ],
  "dim_company_duplicates": [
@@ -281,7 +483,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-002~1",
@@ -302,7 +504,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-002~list_a-001",
@@ -323,7 +525,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-003~1",
@@ -344,7 +546,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-003~list_a-001",
@@ -365,7 +567,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-003~list_a-002",
@@ -386,7 +588,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-005~2",
@@ -407,7 +609,7 @@
    "decided_by": "rules",
    "llm_confidence": null,
    "llm_reason": null,
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   },
   {
    "pair_key": "list_a-008~4",
@@ -428,7 +630,196 @@
    "decided_by": "llm",
    "llm_confidence": 0.9,
    "llm_reason": "Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.132000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-001~1",
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "matched_side": "crm",
+   "matched_id": "1",
+   "matched_name": "7-Eleven",
+   "matched_address": "218 Peachtree Street NW",
+   "name_similarity": 1.0,
+   "address_similarity": 0.968,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-001~list_a-001",
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "matched_side": "cross_file",
+   "matched_id": "list_a-001",
+   "matched_name": "7-Eleven",
+   "matched_address": "218 Peachtree Street Northwest",
+   "name_similarity": 1.0,
+   "address_similarity": 0.968,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-001~list_a-002",
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "matched_side": "cross_file",
+   "matched_id": "list_a-002",
+   "matched_name": "711",
+   "matched_address": "218 Peachtree St NW",
+   "name_similarity": 1.0,
+   "address_similarity": 0.968,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-001~list_a-003",
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "matched_side": "cross_file",
+   "matched_id": "list_a-003",
+   "matched_name": "7-Eleven, Inc.",
+   "matched_address": "218 Peachtree St",
+   "name_similarity": 1.0,
+   "address_similarity": 0.892,
+   "phone_match": null,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-002~2",
+   "record_key": "list_b-002",
+   "source_file": "list_b",
+   "company_name": "Home Depot #123",
+   "address_1": "2455 Paces Ferry Rd SE",
+   "matched_side": "crm",
+   "matched_id": "2",
+   "matched_name": "Home Depot",
+   "matched_address": "2455 Paces Ferry Road SE",
+   "name_similarity": 0.943,
+   "address_similarity": 1.0,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-002~list_a-005",
+   "record_key": "list_b-002",
+   "source_file": "list_b",
+   "company_name": "Home Depot #123",
+   "address_1": "2455 Paces Ferry Rd SE",
+   "matched_side": "cross_file",
+   "matched_id": "list_a-005",
+   "matched_name": "The Home Depot",
+   "matched_address": "2455 Paces Ferry Rd Southeast",
+   "name_similarity": 0.943,
+   "address_similarity": 1.0,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-003~list_a-006",
+   "record_key": "list_b-003",
+   "source_file": "list_b",
+   "company_name": "Piedmont Coffee",
+   "address_1": "500 10th St NW",
+   "matched_side": "cross_file",
+   "matched_id": "list_a-006",
+   "matched_name": "Piedmont Coffee Co",
+   "matched_address": "500 10th St NW",
+   "name_similarity": 1.0,
+   "address_similarity": 1.0,
+   "phone_match": null,
+   "domain_match": true,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-004~3",
+   "record_key": "list_b-004",
+   "source_file": "list_b",
+   "company_name": "Delta Airlines",
+   "address_1": "1030 Delta Blvd",
+   "matched_side": "crm",
+   "matched_id": "3",
+   "matched_name": "Delta Air Lines",
+   "matched_address": "1030 Delta Boulevard",
+   "name_similarity": 1.0,
+   "address_similarity": 1.0,
+   "phone_match": true,
+   "domain_match": true,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
+  },
+  {
+   "pair_key": "list_b-006~list_b-005",
+   "record_key": "list_b-006",
+   "source_file": "list_b",
+   "company_name": "Sunrise Bakery LLC",
+   "address_1": "77 Marietta Street NW",
+   "matched_side": "within_file",
+   "matched_id": "list_b-005",
+   "matched_name": "Sunrise Bakery",
+   "matched_address": "77 Marietta St NW",
+   "name_similarity": 1.0,
+   "address_similarity": 1.0,
+   "phone_match": true,
+   "domain_match": null,
+   "pair_band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "decided_by": "rules",
+   "llm_confidence": null,
+   "llm_reason": null,
+   "dbt_run_timestamp": "2026-08-21 20:05:09.358000+00:00"
   }
  ],
  "dim_llm_verdict": [
@@ -451,7 +842,7 @@
    "prompt_version": "ca0fe08f9c5f",
    "latency_ms": 18029,
    "decided_at": "2026-08-21T19:59:17+00:00",
-   "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
   },
   {
    "pair_key": "list_a-004~list_a-001",
@@ -472,7 +863,7 @@
    "prompt_version": "ca0fe08f9c5f",
    "latency_ms": 9709,
    "decided_at": "2026-08-21T19:59:26+00:00",
-   "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
   },
   {
    "pair_key": "list_a-004~list_a-002",
@@ -493,7 +884,7 @@
    "prompt_version": "ca0fe08f9c5f",
    "latency_ms": 7438,
    "decided_at": "2026-08-21T19:59:34+00:00",
-   "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
   },
   {
    "pair_key": "list_a-004~list_a-003",
@@ -514,7 +905,7 @@
    "prompt_version": "ca0fe08f9c5f",
    "latency_ms": 7750,
    "decided_at": "2026-08-21T19:59:42+00:00",
-   "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
   },
   {
    "pair_key": "list_a-008~4",
@@ -535,7 +926,91 @@
    "prompt_version": "ca0fe08f9c5f",
    "latency_ms": 10875,
    "decided_at": "2026-08-21T19:59:53+00:00",
-   "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
+  },
+  {
+   "pair_key": "list_b-001~list_a-004",
+   "record_key": "list_b-001",
+   "source_file": "list_b",
+   "company_name": "7-11",
+   "address_1": "218 Peachtree NW",
+   "matched_side": "cross_file",
+   "matched_name": "7-Eleven",
+   "matched_address": "1234 Peachtree St SE",
+   "name_similarity": 1.0,
+   "address_similarity": 0.795,
+   "band_reason": "review_weak_address",
+   "verdict": "new",
+   "confidence": 0.5,
+   "reason": "The addresses are on different streets and have different city and zip codes, indicating they are in different locations.",
+   "model": "qwen2.5:3b",
+   "prompt_version": "ca0fe08f9c5f",
+   "latency_ms": 18435,
+   "decided_at": "2026-08-21T20:04:34+00:00",
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
+  },
+  {
+   "pair_key": "list_b-008~2",
+   "record_key": "list_b-008",
+   "source_file": "list_b",
+   "company_name": "Home Depot",
+   "address_1": "3535 Peachtree Rd NE",
+   "matched_side": "crm",
+   "matched_name": "Home Depot",
+   "matched_address": "2455 Paces Ferry Road SE",
+   "name_similarity": 1.0,
+   "address_similarity": 0.684,
+   "band_reason": "review_weak_address",
+   "verdict": "new",
+   "confidence": 0.9,
+   "reason": "The addresses are on different streets in the same city, which is considered a different location.",
+   "model": "qwen2.5:3b",
+   "prompt_version": "ca0fe08f9c5f",
+   "latency_ms": 10421,
+   "decided_at": "2026-08-21T20:04:45+00:00",
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
+  },
+  {
+   "pair_key": "list_b-008~list_a-005",
+   "record_key": "list_b-008",
+   "source_file": "list_b",
+   "company_name": "Home Depot",
+   "address_1": "3535 Peachtree Rd NE",
+   "matched_side": "cross_file",
+   "matched_name": "The Home Depot",
+   "matched_address": "2455 Paces Ferry Rd Southeast",
+   "name_similarity": 1.0,
+   "address_similarity": 0.684,
+   "band_reason": "review_weak_address",
+   "verdict": "new",
+   "confidence": 0.1,
+   "reason": "The addresses are on different streets in the same city, which is considered a new location.",
+   "model": "qwen2.5:3b",
+   "prompt_version": "ca0fe08f9c5f",
+   "latency_ms": 8973,
+   "decided_at": "2026-08-21T20:04:54+00:00",
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
+  },
+  {
+   "pair_key": "list_b-008~list_b-002",
+   "record_key": "list_b-008",
+   "source_file": "list_b",
+   "company_name": "Home Depot",
+   "address_1": "3535 Peachtree Rd NE",
+   "matched_side": "within_file",
+   "matched_name": "Home Depot #123",
+   "matched_address": "2455 Paces Ferry Rd SE",
+   "name_similarity": 0.943,
+   "address_similarity": 0.684,
+   "band_reason": "review_weak_address",
+   "verdict": "needs_human",
+   "confidence": 0.7,
+   "reason": "The records have the same company name and similar city and state, but different street addresses and zip codes, requiring human review for a final determination.",
+   "model": "qwen2.5:3b",
+   "prompt_version": "ca0fe08f9c5f",
+   "latency_ms": 10411,
+   "decided_at": "2026-08-21T20:05:04+00:00",
+   "dbt_run_timestamp": "2026-08-21 20:05:08.920000+00:00"
   }
  ],
  "dim_review_queue": [
@@ -556,7 +1031,7 @@
    "band_reason": "review_weak_address",
    "llm_confidence": 0.6,
    "llm_reason": "The records are from the same company but the locations are different. The street addresses are on different streets, but the zip code is the same. The phone number and website are the same, which is strong evidence of the same company, but",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.569000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.944000+00:00"
   },
   {
    "pair_key": "list_a-004~list_a-002",
@@ -575,7 +1050,7 @@
    "band_reason": "review_weak_address",
    "llm_confidence": 0.6,
    "llm_reason": "The records have different names (7-Eleven and 711), which suggests they might be different companies.",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.569000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.944000+00:00"
   },
   {
    "pair_key": "list_a-004~list_a-003",
@@ -594,25 +1069,41 @@
    "band_reason": "review_weak_address",
    "llm_confidence": 0.6,
    "llm_reason": "The records are from the same company but the locations are different. However, the address format and the presence of a PO box/suite/cross street are not consistent.",
-   "dbt_run_timestamp": "2026-08-21 19:59:58.569000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:09.944000+00:00"
   }
  ],
  "dm_import_summary": [
+  {
+   "status": "duplicate_cross_file",
+   "decided_by": "rules",
+   "records": 1,
+   "source_files": 1,
+   "review_pairs": 0,
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
+  },
   {
    "status": "duplicate_of_crm",
    "decided_by": "llm",
    "records": 1,
    "source_files": 1,
    "review_pairs": 1,
-   "dbt_run_timestamp": "2026-08-21 19:59:59.945000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
   },
   {
    "status": "duplicate_of_crm",
    "decided_by": "rules",
-   "records": 4,
+   "records": 7,
+   "source_files": 2,
+   "review_pairs": 1,
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
+  },
+  {
+   "status": "duplicate_within_file",
+   "decided_by": "rules",
+   "records": 1,
    "source_files": 1,
    "review_pairs": 0,
-   "dbt_run_timestamp": "2026-08-21 19:59:59.945000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
   },
   {
    "status": "needs_review",
@@ -620,15 +1111,23 @@
    "records": 1,
    "source_files": 1,
    "review_pairs": 4,
-   "dbt_run_timestamp": "2026-08-21 19:59:59.945000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
+  },
+  {
+   "status": "new",
+   "decided_by": "human",
+   "records": 1,
+   "source_files": 1,
+   "review_pairs": 3,
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
   },
   {
    "status": "new",
    "decided_by": "rules",
-   "records": 2,
-   "source_files": 1,
+   "records": 4,
+   "source_files": 2,
    "review_pairs": 0,
-   "dbt_run_timestamp": "2026-08-21 19:59:59.945000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.504000+00:00"
   }
  ],
  "dm_tiebreak_scorecard": [
@@ -643,20 +1142,20 @@
    "avg_latency_ms": 10875,
    "model_tag": "qwen2.5:3b",
    "prompt_version": "ca0fe08f9c5f",
-   "dbt_run_timestamp": "2026-08-21 19:59:59.948000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.508000+00:00"
   },
   {
    "band_reason": "review_weak_address",
-   "pairs": 4,
+   "pairs": 8,
    "verdict_duplicate": 0,
-   "verdict_new": 1,
+   "verdict_new": 5,
    "verdict_needs_human": 3,
-   "decided_by_human": 0,
-   "avg_confidence": 0.65,
-   "avg_latency_ms": 10732,
+   "decided_by_human": 1,
+   "avg_confidence": 0.6,
+   "avg_latency_ms": 11396,
    "model_tag": "qwen2.5:3b",
    "prompt_version": "ca0fe08f9c5f",
-   "dbt_run_timestamp": "2026-08-21 19:59:59.948000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:05:11.508000+00:00"
   }
  ]
 }

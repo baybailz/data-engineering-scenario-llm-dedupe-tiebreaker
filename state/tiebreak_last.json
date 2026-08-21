@@ -1,11 +1,12 @@
 {
- "asked": 5,
- "cached": 0,
- "review_pairs": 5,
- "seconds": 53.8,
+ "asked": 4,
+ "cached": 5,
+ "review_pairs": 9,
+ "seconds": 48.2,
+ "tok_per_s": 8.4,
  "verdicts": {
-  "new": 1,
-  "needs_human": 3,
+  "new": 4,
+  "needs_human": 4,
   "duplicate": 1
  },
  "model": "qwen2.5:3b",

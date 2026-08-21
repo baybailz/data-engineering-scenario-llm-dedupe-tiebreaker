@@ -1,21 +1,22 @@
 {
  "model": "qwen2.5:3b",
  "prompt_version": "ca0fe08f9c5f",
- "review_pairs": 5,
- "labelled": 5,
- "answered": 2,
- "abstained": 3,
- "needs_human_rate": 0.6,
+ "review_pairs": 9,
+ "labelled": 9,
+ "answered": 5,
+ "abstained": 4,
+ "needs_human_rate": 0.444,
  "true_positive": 1,
  "false_positive": 0,
  "false_negative": 0,
- "true_negative": 1,
+ "true_negative": 4,
  "precision": 1.0,
  "recall": 1.0,
  "f1": 1.0,
- "avg_latency_ms": 10760,
- "seconds_last_run": 53.8,
- "asked_last_run": 5,
+ "avg_latency_ms": 11338,
+ "seconds_last_run": 48.2,
+ "asked_last_run": 4,
+ "tok_per_s": 8.4,
  "counterfactual": {
   "records_admitted": 1,
   "companies": [
@@ -82,6 +83,54 @@
    "reason": "Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",
    "decided_by": "llm",
    "why": "Same company name, same phone, same domain, same zip. A PO box is a mailing address, not a second restaurant."
+  },
+  {
+   "pair_key": "list_b-001~list_a-004",
+   "company_name": "7-11",
+   "matched_name": "7-Eleven",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "new",
+   "confidence": 0.5,
+   "reason": "The addresses are on different streets and have different city and zip codes, indicating they are in different locations.",
+   "decided_by": "llm",
+   "why": "218 Peachtree NW against 1234 Peachtree St SE. Two different 7-Eleven stores."
+  },
+  {
+   "pair_key": "list_b-008~2",
+   "company_name": "Home Depot",
+   "matched_name": "Home Depot",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "new",
+   "confidence": 0.9,
+   "reason": "The addresses are on different streets in the same city, which is considered a different location.",
+   "decided_by": "llm",
+   "why": "Same brand and same website, but a different street, a different zip and a different phone. A second store."
+  },
+  {
+   "pair_key": "list_b-008~list_a-005",
+   "company_name": "Home Depot",
+   "matched_name": "The Home Depot",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "new",
+   "confidence": 0.1,
+   "reason": "The addresses are on different streets in the same city, which is considered a new location.",
+   "decided_by": "llm",
+   "why": "Same brand and website, different street and zip. A second store."
+  },
+  {
+   "pair_key": "list_b-008~list_b-002",
+   "company_name": "Home Depot",
+   "matched_name": "Home Depot #123",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "needs_human",
+   "confidence": 0.7,
+   "reason": "The records have the same company name and similar city and state, but different street addresses and zip codes, requiring human review for a final determination.",
+   "decided_by": "human",
+   "why": "Same brand, different street and zip. A second store."
   }
  ]
 }
