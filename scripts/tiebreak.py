@@ -101,8 +101,13 @@ def build_prompt(pair: dict) -> str:
     )
 
 
-def call_model(prompt: str, timeout: int) -> tuple[str, int]:
-    """One /api/generate call. Returns the raw response text and its latency."""
+def call_model(prompt: str, timeout: int) -> tuple[str, int, float]:
+    """One /api/generate call.
+
+    Returns the raw response text, the wall latency, and the generation rate
+    the server reports. The rate is the honest number for "how fast is this
+    model here": the wall latency also carries the weight load.
+    """
     body = json.dumps({
         "model": OLLAMA_MODEL,
         "prompt": prompt,
@@ -120,7 +125,10 @@ def call_model(prompt: str, timeout: int) -> tuple[str, int]:
     started = time.perf_counter()
     with urllib.request.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read())
-    return payload.get("response", ""), int((time.perf_counter() - started) * 1000)
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    nanos = payload.get("eval_duration") or 0
+    tok_per_s = round(payload.get("eval_count", 0) / (nanos / 1e9), 1) if nanos else 0.0
+    return payload.get("response", ""), latency_ms, tok_per_s
 
 
 def parse(raw: str) -> dict | None:
@@ -143,21 +151,21 @@ def parse(raw: str) -> dict | None:
 def ask(pair: dict, timeout: int) -> dict:
     """Ask once, retry once, then park it. Latency covers every attempt."""
     prompt = build_prompt(pair)
-    spent = 0
+    spent, rate = 0, 0.0
     for attempt in (1, 2):
         try:
-            raw, latency = call_model(prompt, timeout)
+            raw, latency, rate = call_model(prompt, timeout)
         except (urllib.error.URLError, TimeoutError, ValueError) as err:
             raw, latency = "", timeout * 1000
             print(f"  ! {pair['pair_key']} attempt {attempt}: {err}")
         spent += latency
         answer = parse(raw)
         if answer:
-            return {**answer, "latency_ms": spent}
+            return {**answer, "latency_ms": spent, "tok_per_s": rate}
         print(f"  ! {pair['pair_key']} attempt {attempt}: unusable answer")
     return {"verdict": "needs_human", "confidence": 0.0,
             "reason": "the model did not return a usable verdict twice running",
-            "latency_ms": spent}
+            "latency_ms": spent, "tok_per_s": rate}
 
 
 def read_seed() -> dict[str, dict]:
@@ -215,7 +223,7 @@ def main() -> None:
         write_seed([])
         STATS_FILE.write_text(json.dumps(
             {"asked": 0, "cached": 0, "review_pairs": 0, "seconds": 0.0,
-             "verdicts": {}, "model": OLLAMA_MODEL,
+             "tok_per_s": None, "verdicts": {}, "model": OLLAMA_MODEL,
              "prompt_version": PROMPT_VERSION}, indent=1) + "\n")
         print("[tiebreak] reset · verdict seed emptied")
         return
@@ -223,6 +231,7 @@ def main() -> None:
     pairs = review_pairs()
     cached = read_seed()
     kept, asked, started = [], 0, time.perf_counter()
+    rates: list[float] = []
     print(f"[tiebreak] {len(pairs)} review pairs · model {OLLAMA_MODEL} "
           f"· prompt {PROMPT_VERSION}")
 
@@ -233,8 +242,10 @@ def main() -> None:
             continue
         answer = ask(pair, args.timeout)
         asked += 1
+        rates.append(answer["tok_per_s"])
         print(f"  {pair['pair_key']}: {answer['verdict']} "
-              f"({answer['confidence']}) {answer['latency_ms']}ms")
+              f"({answer['confidence']}) {answer['latency_ms']}ms "
+              f"{answer['tok_per_s']} tok/s")
         kept.append({
             "pair_key": pair["pair_key"], "verdict": answer["verdict"],
             "confidence": answer["confidence"], "reason": answer["reason"],
@@ -247,9 +258,11 @@ def main() -> None:
     counts: dict[str, int] = {}
     for row in kept:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
+    live = [r for r in rates if r]
     stats = {"asked": asked, "cached": len(kept) - asked,
              "review_pairs": len(pairs),
              "seconds": round(time.perf_counter() - started, 1),
+             "tok_per_s": round(sum(live) / len(live), 1) if live else None,
              "verdicts": counts, "model": OLLAMA_MODEL,
              "prompt_version": PROMPT_VERSION}
     STATS_FILE.parent.mkdir(parents=True, exist_ok=True)

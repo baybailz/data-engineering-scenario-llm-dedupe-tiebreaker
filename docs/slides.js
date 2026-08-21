@@ -247,7 +247,7 @@ window.SLIDES = [
         ${kpi(`${Math.round((SC.needs_human_rate || 0) * 100)}%`, 'needs_human',
           `${SC.abstained} pairs sent to a person`)}
         ${kpi(`${SC.seconds_last_run ?? '—'} s`, 'last run',
-          `${SC.asked_last_run ?? 0} calls, weights loaded per call`)}
+          `${SC.asked_last_run ?? 0} calls at ${SC.tok_per_s ?? '—'} tok/s`)}
       </div>
       <p class="lead" style="margin-top:18px"><b>The counterfactual.</b> Rules alone treat the
         whole review band as new and import it. On this data that admits
@@ -259,8 +259,8 @@ window.SLIDES = [
         pairs is a golden set, not a benchmark, and a perfect score on it means the band is
         narrow, not that the model is clever. It abstains on
         ${Math.round((SC.needs_human_rate || 0) * 100)}% of the band, which is the point rather
-        than a defect: those records are held, not guessed at. It answers a
-        few dozen pairs a load in ${SC.seconds_last_run ?? '—'} seconds of wall clock, most of
-        which is the runner loading two gigabytes of weights. It is a tiebreaker. The matching
-        is still the rules' job.</p>`;}},
+        than a defect: those records are held, not guessed at. It generates at
+        ${SC.tok_per_s ?? '—'} tokens a second where the last run happened and answers a few dozen
+        pairs a load in ${SC.seconds_last_run ?? '—'} seconds of wall clock. It is a tiebreaker.
+        The matching is still the rules' job.</p>`;}},
 ];
