@@ -137,7 +137,8 @@ const TRY_FIELDS = [['name', 'company'], ['address', 'address'], ['city', 'city'
                     ['website', 'website']];
 const BAND_BADGE = {auto_duplicate: 'b-dup', auto_new: 'b-new', review: 'b-hold',
                     not_a_candidate: 'b-crm'};
-let TRY = {a: {...BLANK}, b: {...BLANK}, pick: '', verdict: null, status: '', engine: null};
+let TRY = {a: {...BLANK}, b: {...BLANK}, pick: '', verdict: null, status: '',
+           busy: false, engine: null};
 
 /* The aliases the stage models join on, shipped with the examples so the
    browser normalises names the same way the warehouse does. */
@@ -211,7 +212,7 @@ function tryAskHtml(){
       : ': the pair is never a candidate, so it is never scored'}.</span></div>`;
   }
   const answer = TRY.verdict || publishedVerdict();
-  const busy = TRY.status && !TRY.verdict;
+  const busy = TRY.busy;
   const ci = S.token()
     ? `<button class="btn btn-primary" data-try-ci ${busy ? 'disabled' : ''}>Ask the model on CI
         <span class="arr">→</span></button>`
@@ -279,6 +280,7 @@ document.addEventListener('input', event => {
   if (!input) return;
   TRY[input.dataset.side][input.dataset.field] = input.value;
   TRY.verdict = null; TRY.status = '';
+  if (TRY.busy) return;  // a run in flight is about the records it was given
   paintTry();
 });
 document.addEventListener('change', event => {
@@ -297,14 +299,19 @@ document.addEventListener('click', event => {
 /* Path 1: the owner dispatches the real workflow. Same script, same model, one
    pair. The run writes docs/data/try_verdict.json and nothing else. */
 async function askOnCI(){
-  if (S.running) return;
+  if (S.running || TRY.busy) return;
+  TRY.busy = true;
   setStatus('Dispatching tiebreak_pair…');
-  await S.runPipeline('tiebreak_pair', {record_a: JSON.stringify(TRY.a),
-                                        record_b: JSON.stringify(TRY.b)});
-  const published = await fetchVerdict();
-  if (!published) {setStatus('The run finished but no verdict was published.'); return;}
-  TRY.verdict = {...published, source: `${published.model} on the CI runner`};
-  setStatus('');
+  try {
+    await S.runPipeline('tiebreak_pair', {record_a: JSON.stringify(TRY.a),
+                                          record_b: JSON.stringify(TRY.b)});
+    const published = await fetchVerdict();
+    if (!published) throw new Error('the run finished but published no verdict');
+    TRY.verdict = {...published, source: `${published.model} on the CI runner`};
+    TRY.busy = false; setStatus('');
+  } catch (err) {
+    TRY.busy = false; setStatus(`Could not get an answer from CI: ${err.message}.`);
+  }
 }
 
 async function fetchVerdict(){
@@ -325,12 +332,14 @@ async function fetchVerdict(){
    the same prompt and through the same parser. It is a smaller model than the
    pipeline's and the card says so. */
 async function askInBrowser(){
+  if (TRY.busy) return;
   if (!navigator.gpu) {
     setStatus('This browser has no WebGPU, so the model cannot run here. '
       + 'The dim_llm_verdict tab has every verdict the pipeline has already given.');
     return;
   }
   if (!TB?.template) {setStatus('The prompt has not been published yet.'); return;}
+  TRY.busy = true;
   try {
     setStatus(`Loading ${WEBLLM_MODEL}…`);
     const webllm = await import(WEBLLM_CDN);
@@ -356,11 +365,11 @@ async function askInBrowser(){
     TRY.verdict = {...answer, model: WEBLLM_MODEL,
                    prompt_version: TB.version, latency_ms: Math.round(performance.now() - started),
                    source: `Qwen2.5-0.5B in your browser (the CI pipeline uses ${TB.model || 'qwen2.5:3b'})`};
-    setStatus('');
+    TRY.busy = false; setStatus('');
   } catch (err) {
     // WebGPU failures come back as a paragraph. One line is the whole message.
     const first = String(err?.message || err).split('. ')[0];
-    setStatus(`Could not run the model here: ${first.slice(0, 140)}.`);
+    TRY.busy = false; setStatus(`Could not run the model here: ${first.slice(0, 140)}.`);
   }
 }
 
