@@ -87,7 +87,7 @@
    "primary_contact": "Jane Smith",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:55:06.627000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:39.773000+00:00"
   },
   {
    "company_id": 2,
@@ -101,7 +101,7 @@
    "primary_contact": "Mike Jones",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:55:06.627000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:39.773000+00:00"
   },
   {
    "company_id": 3,
@@ -115,7 +115,7 @@
    "primary_contact": "Ana Ruiz",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:55:06.627000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:39.773000+00:00"
   },
   {
    "company_id": 4,
@@ -129,7 +129,7 @@
    "primary_contact": "Sam Carter",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:55:06.627000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:39.773000+00:00"
   },
   {
    "company_id": 5,
@@ -143,7 +143,7 @@
    "primary_contact": "Priya Patel",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:55:06.627000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:39.773000+00:00"
   }
  ],
  "dim_company__dbt_backup": [
@@ -159,7 +159,7 @@
    "primary_contact": "Jane Smith",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:55:06.627000+00:00"
   },
   {
    "company_id": 2,
@@ -173,7 +173,7 @@
    "primary_contact": "Mike Jones",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:55:06.627000+00:00"
   },
   {
    "company_id": 3,
@@ -187,7 +187,7 @@
    "primary_contact": "Ana Ruiz",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:55:06.627000+00:00"
   },
   {
    "company_id": 4,
@@ -201,7 +201,7 @@
    "primary_contact": "Sam Carter",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:55:06.627000+00:00"
   },
   {
    "company_id": 5,
@@ -215,147 +215,7 @@
    "primary_contact": "Priya Patel",
    "source": "crm_company",
    "source_record_key": null,
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 6,
-   "company_name": "Piedmont Coffee Co",
-   "address": "500 10th St NW",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30318",
-   "phone_number": "(404) 555-0142",
-   "website": "piedmontcoffee.com",
-   "primary_contact": null,
-   "source": "list_a.csv",
-   "source_record_key": "list_a-006",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 7,
-   "company_name": "Blue Heron Analytics",
-   "address": "890 Ponce de Leon Ave NE",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30306",
-   "phone_number": "(404) 555-0177",
-   "website": "blueheron.io",
-   "primary_contact": null,
-   "source": "list_a.csv",
-   "source_record_key": "list_a-007",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 8,
-   "company_name": "Sunrise Bakery",
-   "address": "77 Marietta St NW",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30303",
-   "phone_number": "(404) 555-0161",
-   "website": "sunrisebakeryatl.com",
-   "primary_contact": null,
-   "source": "list_b.csv",
-   "source_record_key": "list_b-005",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 9,
-   "company_name": "Rockdale Paper Supply",
-   "address": "1100 Sigman Road",
-   "city": "Conyers",
-   "state": "GA",
-   "zip": "30012",
-   "phone_number": "(770) 555-0128",
-   "website": "rockdalepaper.com",
-   "primary_contact": null,
-   "source": "list_b.csv",
-   "source_record_key": "list_b-007",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 10,
-   "company_name": "Home Depot",
-   "address": "3535 Peachtree Rd NE",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30326",
-   "phone_number": "(404) 555-0166",
-   "website": "homedepot.com",
-   "primary_contact": null,
-   "source": "list_b.csv",
-   "source_record_key": "list_b-008",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 11,
-   "company_name": "Peachtree Dental Group",
-   "address": "3350 Riverwood Pkwy Suite 1900",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30339",
-   "phone_number": "(770) 555-0163",
-   "website": "peachtreedental.com",
-   "primary_contact": null,
-   "source": "list_c.csv",
-   "source_record_key": "list_c-004",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 12,
-   "company_name": "Sunrise Bakery",
-   "address": "2200 Cheshire Bridge Rd NE",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30324",
-   "phone_number": "(404) 555-0186",
-   "website": null,
-   "primary_contact": null,
-   "source": "list_c.csv",
-   "source_record_key": "list_c-005",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 13,
-   "company_name": "Midtown Print Works",
-   "address": "847 Spring Street NW",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30308",
-   "phone_number": "(404) 555-0134",
-   "website": "midtownprintworks.com",
-   "primary_contact": null,
-   "source": "list_c.csv",
-   "source_record_key": "list_c-006",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 14,
-   "company_name": "Georgia Grown Logistics",
-   "address": "4400 Fulton Industrial Blvd SW",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30336",
-   "phone_number": "(404) 555-0158",
-   "website": "gagrown.com",
-   "primary_contact": null,
-   "source": "list_d.csv",
-   "source_record_key": "list_d-001",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
-  },
-  {
-   "company_id": 15,
-   "company_name": "Blue Sky Staffing",
-   "address": "1275 Peachtree St NE Floor 6",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30309",
-   "phone_number": "(404) 555-0192",
-   "website": "blueskystaffing.com",
-   "primary_contact": null,
-   "source": "list_d.csv",
-   "source_record_key": "list_d-006",
-   "dbt_run_timestamp": "2026-08-21 15:50:19.017000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:55:06.627000+00:00"
   }
  ],
  "dim_company_duplicates": [],
@@ -375,7 +235,7 @@
    "source": "crm_company",
    "cluster_key": "7 eleven",
    "in_cluster": false,
-   "dbt_run_timestamp": "2026-08-21 15:55:07.423000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:40.887000+00:00"
   },
   {
    "company_name": "Chick-fil-A",
@@ -387,7 +247,7 @@
    "source": "crm_company",
    "cluster_key": "chick fil a",
    "in_cluster": false,
-   "dbt_run_timestamp": "2026-08-21 15:55:07.423000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:40.887000+00:00"
   },
   {
    "company_name": "Coca-Cola",
@@ -399,7 +259,7 @@
    "source": "crm_company",
    "cluster_key": "coca cola",
    "in_cluster": false,
-   "dbt_run_timestamp": "2026-08-21 15:55:07.423000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:40.887000+00:00"
   },
   {
    "company_name": "Delta Air Lines",
@@ -411,7 +271,7 @@
    "source": "crm_company",
    "cluster_key": "delta air lines",
    "in_cluster": false,
-   "dbt_run_timestamp": "2026-08-21 15:55:07.423000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:40.887000+00:00"
   },
   {
    "company_name": "Home Depot",
@@ -423,7 +283,7 @@
    "source": "crm_company",
    "cluster_key": "home depot",
    "in_cluster": false,
-   "dbt_run_timestamp": "2026-08-21 15:55:07.423000-04:00"
+   "dbt_run_timestamp": "2026-08-21 19:57:40.887000+00:00"
   }
  ],
  "dm_tiebreak_scorecard": [],

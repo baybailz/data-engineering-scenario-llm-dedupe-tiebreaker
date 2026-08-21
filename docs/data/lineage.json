@@ -1,16 +1,22 @@
 {
  "nodes": [
   {
-   "id": "dim_company",
-   "layer": "conformed",
+   "id": "trn_pair_verdict",
+   "layer": "transform",
    "type": "model",
-   "path": "models/conformed/dim_company.sql"
+   "path": "models/transform/trn_pair_verdict.sql"
   },
   {
-   "id": "dm_naive_import",
-   "layer": "datamart",
+   "id": "trn_scored_pairs",
+   "layer": "transform",
    "type": "model",
-   "path": "models/datamart/dm_naive_import.sql"
+   "path": "models/transform/trn_scored_pairs.sql"
+  },
+  {
+   "id": "trn_pair_band",
+   "layer": "transform",
+   "type": "model",
+   "path": "models/transform/trn_pair_band.sql"
   },
   {
    "id": "stg_company",
@@ -25,28 +31,16 @@
    "path": "models/stage/stg_purchased_company.sql"
   },
   {
-   "id": "crm_company",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/crm_company.csv"
-  },
-  {
-   "id": "company_name_aliases",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/company_name_aliases.csv"
-  },
-  {
-   "id": "trn_pair_band",
-   "layer": "transform",
+   "id": "dim_company",
+   "layer": "conformed",
    "type": "model",
-   "path": "models/transform/trn_pair_band.sql"
+   "path": "models/conformed/dim_company.sql"
   },
   {
-   "id": "match_band",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/match_band.csv"
+   "id": "dim_company_duplicates",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/dim_company_duplicates.sql"
   },
   {
    "id": "dim_review_queue",
@@ -55,34 +49,10 @@
    "path": "models/conformed/dim_review_queue.sql"
   },
   {
-   "id": "trn_pair_verdict",
-   "layer": "transform",
-   "type": "model",
-   "path": "models/transform/trn_pair_verdict.sql"
-  },
-  {
    "id": "dim_llm_verdict",
    "layer": "conformed",
    "type": "model",
    "path": "models/conformed/dim_llm_verdict.sql"
-  },
-  {
-   "id": "dm_import_summary",
-   "layer": "datamart",
-   "type": "model",
-   "path": "models/datamart/dm_import_summary.sql"
-  },
-  {
-   "id": "trn_scored_pairs",
-   "layer": "transform",
-   "type": "model",
-   "path": "models/transform/trn_scored_pairs.sql"
-  },
-  {
-   "id": "dim_company_duplicates",
-   "layer": "conformed",
-   "type": "model",
-   "path": "models/conformed/dim_company_duplicates.sql"
   },
   {
    "id": "dim_record_status",
@@ -97,16 +67,34 @@
    "path": "models/conformed/dim_purchased_company.sql"
   },
   {
-   "id": "steward_verdict",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/steward_verdict.csv"
+   "id": "dm_import_summary",
+   "layer": "datamart",
+   "type": "model",
+   "path": "models/datamart/dm_import_summary.sql"
+  },
+  {
+   "id": "dm_naive_import",
+   "layer": "datamart",
+   "type": "model",
+   "path": "models/datamart/dm_naive_import.sql"
   },
   {
    "id": "dm_tiebreak_scorecard",
    "layer": "datamart",
    "type": "model",
    "path": "models/datamart/dm_tiebreak_scorecard.sql"
+  },
+  {
+   "id": "company_name_aliases",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/company_name_aliases.csv"
+  },
+  {
+   "id": "match_band",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/match_band.csv"
   },
   {
    "id": "purchased_company",
@@ -119,24 +107,48 @@
    "layer": "seed",
    "type": "seed",
    "path": "seeds/llm_verdict.csv"
+  },
+  {
+   "id": "crm_company",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/crm_company.csv"
+  },
+  {
+   "id": "steward_verdict",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/steward_verdict.csv"
   }
  ],
  "edges": [
   [
-   "stg_company",
-   "dim_company"
+   "trn_pair_band",
+   "trn_pair_verdict"
   ],
   [
-   "dim_purchased_company",
-   "dim_company"
+   "llm_verdict",
+   "trn_pair_verdict"
   ],
   [
-   "stg_company",
-   "dm_naive_import"
+   "steward_verdict",
+   "trn_pair_verdict"
   ],
   [
    "stg_purchased_company",
-   "dm_naive_import"
+   "trn_scored_pairs"
+  ],
+  [
+   "stg_company",
+   "trn_scored_pairs"
+  ],
+  [
+   "trn_scored_pairs",
+   "trn_pair_band"
+  ],
+  [
+   "match_band",
+   "trn_pair_band"
   ],
   [
    "crm_company",
@@ -155,52 +167,12 @@
    "stg_purchased_company"
   ],
   [
-   "trn_scored_pairs",
-   "trn_pair_band"
-  ],
-  [
-   "match_band",
-   "trn_pair_band"
-  ],
-  [
-   "trn_pair_verdict",
-   "dim_review_queue"
-  ],
-  [
-   "dim_record_status",
-   "dim_review_queue"
-  ],
-  [
-   "trn_pair_band",
-   "trn_pair_verdict"
-  ],
-  [
-   "llm_verdict",
-   "trn_pair_verdict"
-  ],
-  [
-   "steward_verdict",
-   "trn_pair_verdict"
-  ],
-  [
-   "llm_verdict",
-   "dim_llm_verdict"
-  ],
-  [
-   "trn_pair_band",
-   "dim_llm_verdict"
-  ],
-  [
-   "dim_record_status",
-   "dm_import_summary"
-  ],
-  [
-   "stg_purchased_company",
-   "trn_scored_pairs"
-  ],
-  [
    "stg_company",
-   "trn_scored_pairs"
+   "dim_company"
+  ],
+  [
+   "dim_purchased_company",
+   "dim_company"
   ],
   [
    "trn_pair_verdict",
@@ -208,6 +180,22 @@
   ],
   [
    "trn_pair_verdict",
+   "dim_review_queue"
+  ],
+  [
+   "dim_record_status",
+   "dim_review_queue"
+  ],
+  [
+   "llm_verdict",
+   "dim_llm_verdict"
+  ],
+  [
+   "trn_pair_band",
+   "dim_llm_verdict"
+  ],
+  [
+   "trn_pair_verdict",
    "dim_record_status"
   ],
   [
@@ -221,6 +209,18 @@
   [
    "stg_company",
    "dim_purchased_company"
+  ],
+  [
+   "dim_record_status",
+   "dm_import_summary"
+  ],
+  [
+   "stg_company",
+   "dm_naive_import"
+  ],
+  [
+   "stg_purchased_company",
+   "dm_naive_import"
   ],
   [
    "trn_pair_verdict",
