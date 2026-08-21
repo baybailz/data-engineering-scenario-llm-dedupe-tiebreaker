@@ -1,6 +1,6 @@
 {
-  "repo": "baybailz/data-engineering-scenario-crm-dedupe",
-  "title": "Company Data Pipeline",
+  "repo": "baybailz/data-engineering-scenario-llm-dedupe-tiebreaker",
+  "title": "LLM Tiebreaker Pipeline",
   "subtitle": "Engineering exercise · Bailey Thompson",
   "author": "Bailey Thompson",
   "workflow": "pipeline.yml",
@@ -10,12 +10,12 @@
   "pipeline_steps": [
     { "key": "python", "label": "Python" },
     { "key": "dbt", "label": "dbt build" },
-    { "key": "out", "label": "Conformed tables" }
+    { "key": "llm", "label": "Tiebreak (LLM)" }
   ],
   "arch_subtitles": {
     "python": "run.py",
-    "dbt": "--select tag:scenario",
-    "out": "export_json.py"
+    "dbt": "band, then publish",
+    "llm": "tiebreak.py · 3B"
   },
   "landing": {
     "seed": "purchased_company",
@@ -29,7 +29,10 @@
       "dim_company",
       "dim_record_status",
       "dim_company_duplicates",
-      "dm_naive_import"
+      "dim_llm_verdict",
+      "dim_review_queue",
+      "dm_import_summary",
+      "dm_tiebreak_scorecard"
     ],
     "layers": ["seed", "stage", "transform", "conformed", "datamart"]
   }

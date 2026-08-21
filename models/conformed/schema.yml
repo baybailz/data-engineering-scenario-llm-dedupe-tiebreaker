@@ -1,13 +1,14 @@
-# Conformed contracts. One verdict per purchased record, four statuses
-# only, unique company_ids so a re-run can never double-insert.
+# Conformed contracts. One verdict per purchased record, five statuses only,
+# every verdict attributed, unique company_ids so a re-run can never
+# double-insert.
 version: 2
 
 models:
   - name: dim_company_duplicates
-    description: Suspect pairs for the sales team, with similarity scores.
+    description: Suspect pairs for the sales team, with scores, band and decider.
 
   - name: dim_record_status
-    description: Disposition of every purchased record.
+    description: Disposition of every purchased record, and who decided it.
     columns:
       - name: record_key
         tests: [unique, not_null]
@@ -18,9 +19,38 @@ models:
               arguments:
                 values:
                   - new
+                  - needs_review
                   - duplicate_of_crm
                   - duplicate_within_file
                   - duplicate_cross_file
+      - name: decided_by
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [rules, llm, human]
+
+  - name: dim_llm_verdict
+    description: >
+      One row per call to the model: the pair, the answer, the reason, the
+      model, the prompt version and the latency.
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
+      - name: verdict
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [duplicate, new, needs_human]
+      - name: model
+        tests: [not_null]
+
+  - name: dim_review_queue
+    description: Pairs waiting on a steward, one row per unresolved pair.
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
 
   - name: dim_purchased_company
     description: Purchased companies imported into the company dimension.

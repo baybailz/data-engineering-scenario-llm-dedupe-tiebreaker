@@ -1,0 +1,32 @@
+{
+ "pairs": [],
+ "cutoffs": [
+  {
+   "band": "review_weak_address",
+   "name_sim_min": "0.80",
+   "name_sim_max": "1.00",
+   "addr_sim_min": "0.55",
+   "addr_sim_max": "1.00",
+   "hard_key_required": "false",
+   "band_note": "The name agrees. The address does not settle it."
+  },
+  {
+   "band": "review_hard_key_only",
+   "name_sim_min": "0.80",
+   "name_sim_max": "1.00",
+   "addr_sim_min": "0.00",
+   "addr_sim_max": "1.00",
+   "hard_key_required": "true",
+   "band_note": "Phone or domain agrees. The street number does not."
+  },
+  {
+   "band": "review_weak_name",
+   "name_sim_min": "0.55",
+   "name_sim_max": "0.80",
+   "addr_sim_min": "0.92",
+   "addr_sim_max": "1.00",
+   "hard_key_required": "false",
+   "band_note": "Same door. The name does not read like the same company."
+  }
+ ]
+}

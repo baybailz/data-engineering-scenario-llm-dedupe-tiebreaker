@@ -1,0 +1,24 @@
+{
+ "model": "qwen2.5:3b",
+ "prompt_version": "ca0fe08f9c5f",
+ "review_pairs": 0,
+ "labelled": 0,
+ "answered": 0,
+ "abstained": 0,
+ "needs_human_rate": null,
+ "true_positive": 0,
+ "false_positive": 0,
+ "false_negative": 0,
+ "true_negative": 0,
+ "precision": null,
+ "recall": null,
+ "f1": null,
+ "avg_latency_ms": null,
+ "seconds_last_run": 0.0,
+ "asked_last_run": 0,
+ "counterfactual": {
+  "records_admitted": 0,
+  "companies": []
+ },
+ "pairs": []
+}

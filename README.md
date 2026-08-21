@@ -1,138 +1,108 @@
-# Import company lists. Create zero duplicates.
+# Rules decide the clear cases. A small model breaks the ties.
 
-The database already has companies in it. Sales bought company lists where one company
-arrives as `7-Eleven`, `711`, and `7-Eleven, Inc.`, with the address written three
-different ways. This pipeline works out which rows are already there, imports the
-ones that are not, and records what happened to every row.
+A deterministic matcher already imports purchased company lists into a CRM without
+creating duplicates. It is confident about most candidate pairs and wrong to be
+confident about the rest. This pipeline puts those pairs in a named band, sends only
+that band to a 3B model running free on the CI runner, and stores every verdict with
+the sentence behind it.
 
-**[Live demo →](https://baybailz.github.io/data-engineering-scenario-crm-dedupe/)** — a presentation
-and a working console. The Load button dispatches a GitHub Actions workflow
-that runs the real pipeline and publishes the result back to the page.
-
-![The demo console](docs/img/demo.png)
+**[Live demo →](https://baybailz.github.io/data-engineering-scenario-llm-dedupe-tiebreaker/)** — a
+presentation and a working console. The Load button dispatches a GitHub Actions workflow
+that runs the real pipeline, calls the real model, and publishes the result back to the page.
 
 ## The hard part
 
-The CRM has **7-Eleven · 218 Peachtree Street NW**. The lists deliver this:
+The rules ask for name **and** address, with a matching street number. That is the right
+rule and it misses a whole shape of duplicate:
 
-| Purchased row | Verdict |
-|---|---|
-| `7-Eleven · 218 Peachtree Street Northwest` | duplicate |
-| `711 · 218 Peachtree St NW` | duplicate |
-| `7-Eleven, Inc. · 218 Peachtree St` | duplicate |
-| `7-11 · 218 Peachtree NW` (no zip) | duplicate |
-| `7-Eleven · 1234 Peachtree St SE` | **new** — different street, new location |
+| Purchased row | Compared against | Rules say | Truth |
+|---|---|---|---|
+| `Chick-fil-A · PO Box 725489` | `Chick-fil-A · 5200 Buffington Rd` | new | **duplicate** — same phone, same domain, no street number to match |
+| `Riverwood Dental Partners · 3350 Riverwood Pkwy Ste 1900` | `Peachtree Dental Group · same suite` | new | **duplicate** — one practice, second trading name |
+| `Rockdale Paper Supply · Sigman Road at Highway 138` | `Rockdale Paper Supply · 1100 Sigman Road` | new | **duplicate** — the address lost its number |
+| `Home Depot · 3535 Peachtree Rd NE` | `Home Depot · 2455 Paces Ferry Rd SE` | new | new — same brand, second store |
 
-Exact-match joins catch none of them. Import everything and one 7-Eleven
-becomes five.
+Loosen the rule to catch the first three and you import the fourth as a duplicate.
+The scores cannot tell them apart. A sentence of judgement can.
 
-## How it matches
+## How it works
 
-1. **Normalize** — strip punctuation and legal suffixes, apply brand aliases
-   from a steward-maintained seed, USPS-abbreviate addresses, reduce phone to
-   digits and website to domain. Both sides run through the same macros.
-2. **Block** — candidate pairs come from four equality passes: zip, city+state,
-   phone, domain. Each is one clean hash join; adding a key adds recall.
-3. **Score** — Jaro-Winkler on name and address, plus exact signals:
-   phone, domain, street number.
-4. **Classify** — duplicate or nothing. Identity is name **and** address, so
-   the same name at a different street number is a new location.
+1. **Band every pair.** `trn_pair_band` sorts candidate pairs into `auto_duplicate`,
+   `auto_new` and `review`. The cutoffs are rows in `seeds/match_band.csv`, so a steward
+   moves a number rather than opening a pull request. On the full demo load, 472 of 489
+   pairs never leave the rules.
+2. **Ask about the band only.** `scripts/tiebreak.py` sends one pair per call to Ollama
+   with `format: "json"` and temperature 0, and parses strictly: an unusable answer is
+   retried once, then parked as `needs_human`. Answers are cached by pair key and prompt
+   hash, so a re-run asks nothing.
+3. **Build downstream on the answers.** The verdicts are written to `seeds/llm_verdict.csv`
+   and a second `dbt build` lands them. `dim_record_status` gains `decided_by`
+   (`rules` · `llm` · `human`); `needs_review` records go to `dim_review_queue` and never
+   reach `dim_company`.
+4. **Score it against a golden set.** `golden/review_pairs.json` carries a hand-written true
+   label for every review pair. `scripts/scenario.py` publishes precision, recall, F1, the
+   abstention rate, and the counterfactual: what rules alone would have imported.
 
-Master data always wins: an import adds rows, it never edits one.
-`dim_company` is incremental on `company_id`, so a repeated run upserts rather
-than duplicating.
+The model never overrides a rule. A singular test fails the build if a pair outside the
+review band has a model call against it.
 
-![dbt lineage](docs/img/lineage.png)
+## What it scored
+
+Last full load, `qwen2.5:3b`, 17 review pairs against the golden set:
+precision 1.00, recall 1.00, F1 1.00, and `needs_human` on 18% of the band.
+Rules alone would have admitted **3 duplicate companies** into master data.
+
+Seventeen labelled pairs is a golden set, not a benchmark; a perfect score means the band
+is narrow, not that the model is clever. On this box the model answered at **31 tok/s**
+and about **10.4 s per call**, six calls in **59 s** for the last file. Budget for a run is
+one file, and the whole workflow stays inside three minutes on `ubuntu-latest` once the
+weights are in the actions cache.
 
 ## Layout
 
 ```
 incoming/          company CSVs waiting to be loaded
-scripts/           run.py (ingest) · export_json.py · scenario.py (page hooks)
-seeds/             master data, aliases, generated purchased seed
+golden/            the true label for every review pair, hand written
+scripts/           run.py (ingest) · tiebreak.py (the model) · export_json.py · scenario.py
+seeds/             master data · aliases · match_band cutoffs · llm_verdict · steward_verdict
 models/stage/      normalize both sides into match keys
-models/transform/  block, score, classify candidate pairs
-models/conformed/  dim_company · dim_purchased_company
-                   dim_company_duplicates · dim_record_status
-models/datamart/   dm_naive_import, the same rows with no matching
-tests/             match keys are never blank · candidate pairs are unique
-baseline/          the project as it stood before this change, for the V1 view
+models/transform/  block, score, band, then resolve one verdict per pair
+models/conformed/  dim_company · dim_record_status · dim_company_duplicates
+                   dim_llm_verdict (the audit) · dim_review_queue (the work list)
+models/datamart/   dm_import_summary · dm_tiebreak_scorecard · dm_naive_import
+tests/             no auto-band pair was asked · no held record was imported
 docs/              the presentation and console, published by Pages
 ```
 
-Materializations and tags are declared per layer in `dbt_project.yml`; a model
-tightens them in its own `config()` where it needs to. Every node is tagged
-`scenario`, so one selector runs the whole project.
-
 ## Run it
 
-Locally, free, about two minutes:
+Locally, free, about three minutes with Ollama already serving:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+ollama pull qwen2.5:3b
 export DBT_PROFILES_DIR=.
-.venv/bin/python scripts/run.py                      # stage the next file
-.venv/bin/dbt build --select tag:scenario            # models + tests
+.venv/bin/python scripts/run.py                          # stage the next file
+.venv/bin/dbt build --select +trn_pair_band              # the review band
+.venv/bin/python scripts/tiebreak.py                     # ask the model
+.venv/bin/dbt build --select tag:scenario                # everything downstream
 ```
 
 Repeat to load the remaining files one at a time; `--action reset` starts over.
-Those are the same commands the GitHub Actions workflow runs. Every pull request
-runs the same build plus `sqlfluff`; nothing merges red.
+Those are the same commands the GitHub Actions workflow runs, with
+`.github/actions/ollama` starting the server first. `OLLAMA_URL` and `OLLAMA_MODEL`
+point it somewhere else.
 
-## Deliverables
-
-| Model | What it answers |
-|---|---|
-| `dim_company_duplicates` | one row per suspect **pair**: what it matched and the scores behind it |
-| `dim_record_status` | one row per purchased **record**: `new`, or which kind of duplicate |
-| `dim_purchased_company` | the clean insert set, mapped to the CRM schema |
-| `dim_company` | the company dimension: master plus imported rows |
-
-![The code, model by model](docs/img/code.png)
-
-## How this was built
-
-I used a coding agent to write the code. The diff is the interesting part.
-
-The first commit is the unsupervised version: one prompt, one pass, no review.
-It runs. It also reads like every dbt tutorial on the internet.
-
-Everything after it was directed. I read the models, pushed back on the design,
-and sent it back until the system matched how I would have built it by hand.
-
-| Unsupervised | Directed |
-|---|---|
-| `models/intermediate/` and `models/marts/` | `stage/` → `transform/` → `conformed/`, prefixes to match |
-| `from list_recs a join crm b` | `inner join crm_companies as crm_company` |
-| seed types guessed by dbt | pinned in `seeds/schema.yml`, a `schema.yml` per folder |
-| a rebuilt table plus a `MERGE` script nothing ran | `dim_company` incremental on `company_id`, a real MERGE |
-| alias seed holds `711,7 eleven` | alias seed holds `7-11,7-Eleven`, normalized at join |
-| one `OR` join and a `needs_review` status | declarative blocking keys, identity is name and address |
-| generic tests only | a test that fails the build when a match key is blank |
-
-```bash
-git diff df690a5..main
-```
-
-Review caught a live defect, not just style. DuckDB's `regexp_replace` replaces
-only the first match without the `g` flag, so every phone number was being
-truncated and the phone blocking key was quietly dead.
-
-Anyone can prompt an agent into a working pipeline. The question is whether it
-survives contact with a team.
-
-This one is built to production standards. Layers are named for what they do,
-contracts sit beside the models they govern, and the conventions hold as the
-project grows. Adding a blocking key is one line in a list. Adding a source is one
-stage model. Changing how a match is scored happens in one file, and the tests
-fail loudly if it breaks something downstream. A steward maintains the alias list
-in a spreadsheet, not in SQL.
-
-That is the part the prompt does not give you.
+Every pull request runs `dbt build --full-refresh` plus `sqlfluff` against the committed
+`seeds/llm_verdict.csv` and calls no model at all, so CI is deterministic and costs nothing.
 
 ## What I would add next
 
-- Transitive clustering (connected components or Splink) so A≈B≈C resolves once.
-- CASS-certified address standardization instead of regex USPS abbreviations.
-- Thresholds tuned against a labelled sample rather than hand-picked cutoffs.
-- Snowpipe or Airflow on file arrival. Same models.
+- Batch the band into one call per record instead of one per pair; most of the latency is
+  the same question asked about four near-identical targets.
+- A confidence floor per band, tuned on a larger golden set, below which the answer is
+  parked instead of used.
+- A steward UI over `dim_review_queue` that writes `seeds/steward_verdict.csv`, so closing
+  a queue item is not a text editor.
+- Sample the auto bands into the golden set as well, so the claim "the rules are right about
+  the clear cases" is also a number.

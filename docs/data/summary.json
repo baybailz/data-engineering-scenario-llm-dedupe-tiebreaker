@@ -1,26 +1,31 @@
 {
- "generated_at": "2026-08-21T19:18:08+00:00",
- "files_loaded": [
-  "list_a"
- ],
+ "generated_at": "2026-08-21T19:55:07+00:00",
+ "files_loaded": [],
  "files_pending": [
+  "list_a",
   "list_b",
   "list_c",
   "list_d"
  ],
- "next_file": "list_b",
+ "next_file": "list_a",
  "row_counts": {
-  "dim_company": 8,
-  "dim_record_status": 7,
-  "dim_company_duplicates": 7,
-  "dm_naive_import": 12
+  "dim_company": 5,
+  "dim_record_status": 0,
+  "dim_company_duplicates": 0,
+  "dim_llm_verdict": 0,
+  "dim_review_queue": 0,
+  "dm_import_summary": 0,
+  "dm_tiebreak_scorecard": 0
  },
- "companies_total": 8,
- "companies_imported": 3,
- "records_processed": 7,
- "duplicates_blocked": 4,
- "status_counts": {
-  "new": 3,
-  "duplicate_of_crm": 4
- }
+ "companies_total": 5,
+ "companies_imported": 0,
+ "records_processed": 0,
+ "duplicates_blocked": 0,
+ "needs_review": 0,
+ "status_counts": {},
+ "decided_by": {},
+ "pair_bands": {},
+ "llm_verdicts": {},
+ "model": "qwen2.5:3b",
+ "prompt_version": "ca0fe08f9c5f"
 }

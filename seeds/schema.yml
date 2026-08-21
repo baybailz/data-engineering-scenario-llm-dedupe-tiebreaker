@@ -38,3 +38,61 @@ seeds:
     columns:
       - name: alias
         tests: [unique, not_null]
+
+  - name: match_band
+    description: >
+      The cutoffs that decide which pairs the rules keep and which ones go to
+      the model. Data, not code: a steward moves a number here.
+    config:
+      tags: ['master_data']
+      column_types:
+        band: varchar
+        name_sim_min: double
+        name_sim_max: double
+        addr_sim_min: double
+        addr_sim_max: double
+        hard_key_required: boolean
+        band_note: varchar
+    columns:
+      - name: band
+        tests: [unique, not_null]
+
+  - name: llm_verdict
+    description: >
+      Every answer the model gave, written by scripts/tiebreak.py and
+      committed. CI rebuilds from this file and never calls a model.
+    config:
+      tags: ['master_data']
+      column_types:
+        pair_key: varchar
+        verdict: varchar
+        confidence: double
+        reason: varchar
+        model: varchar
+        prompt_version: varchar
+        latency_ms: integer
+        decided_at: varchar
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
+
+  - name: steward_verdict
+    description: >
+      Answers a human gave to queue items. Beats the model, never beats the
+      rules. The steward edits this file, nothing else writes it.
+    config:
+      tags: ['master_data']
+      column_types:
+        pair_key: varchar
+        verdict: varchar
+        steward: varchar
+        decided_at: varchar
+        note: varchar
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
+      - name: verdict
+        tests:
+          - accepted_values:
+              arguments:
+                values: [duplicate, new]

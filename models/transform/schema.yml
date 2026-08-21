@@ -4,4 +4,36 @@ version: 2
 
 models:
   - name: trn_scored_pairs
-    description: Candidate pairs with fuzzy scores and classification.
+    description: Candidate pairs with fuzzy scores and the rules classification.
+
+  - name: trn_pair_band
+    description: >
+      Every candidate pair placed in auto_duplicate, auto_new or review.
+      The cutoffs come from seeds/match_band.csv, not from this file.
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
+      - name: pair_band
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [auto_duplicate, auto_new, review]
+
+  - name: trn_pair_verdict
+    description: One verdict per candidate pair, and who reached it.
+    columns:
+      - name: pair_key
+        tests: [unique, not_null]
+      - name: pair_verdict
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [duplicate, new, needs_human]
+      - name: decided_by
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [rules, llm, human]

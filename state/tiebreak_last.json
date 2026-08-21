@@ -1,0 +1,9 @@
+{
+ "asked": 0,
+ "cached": 0,
+ "review_pairs": 0,
+ "seconds": 0.0,
+ "verdicts": {},
+ "model": "qwen2.5:3b",
+ "prompt_version": "ca0fe08f9c5f"
+}

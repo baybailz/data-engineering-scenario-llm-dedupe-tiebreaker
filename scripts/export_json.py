@@ -29,7 +29,8 @@ INCOMING = ROOT / "incoming"
 HISTORY_LIMIT = 12
 SOURCE_GLOBS = ["scripts/*.py", ".github/workflows/*.yml", "dbt_project.yml",
                 "profiles.yml", "seeds/*.yml", "seeds/*.csv", "macros/*.sql",
-                "models/**/*.sql", "models/**/*.yml", "tests/*.sql", "tests/*.yml"]
+                "models/**/*.sql", "models/**/*.yml", "tests/*.sql", "tests/*.yml",
+                "golden/*.json"]
 
 
 def rows_of(con, sql: str) -> list[dict]:

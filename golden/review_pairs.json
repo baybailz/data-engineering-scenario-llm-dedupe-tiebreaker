@@ -1,0 +1,90 @@
+{
+ "_note": "The true answer for every pair the rules cannot decide. Hand-labelled from the records themselves; the data is synthetic and written so each answer is unambiguous. scripts/scenario.py scores the model against this file. 'needs_human' is never a truth: it is a valid answer from the model, not a fact about the pair.",
+ "labels": [
+  {
+   "pair_key": "list_a-004~1",
+   "truth": "new",
+   "why": "Same brand, 1234 Peachtree St SE against 218 Peachtree St NW. Different street number, different store."
+  },
+  {
+   "pair_key": "list_a-004~list_a-001",
+   "truth": "new",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-004~list_a-002",
+   "truth": "new",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-004~list_a-003",
+   "truth": "new",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-008~4",
+   "truth": "duplicate",
+   "why": "Same company name, same phone, same domain, same zip. A PO box is a mailing address, not a second restaurant."
+  },
+  {
+   "pair_key": "list_b-001~list_a-004",
+   "truth": "new",
+   "why": "218 Peachtree NW against 1234 Peachtree St SE. Two different 7-Eleven stores."
+  },
+  {
+   "pair_key": "list_b-008~2",
+   "truth": "new",
+   "why": "Same brand and same website, but a different street, a different zip and a different phone. A second store."
+  },
+  {
+   "pair_key": "list_b-008~list_a-005",
+   "truth": "new",
+   "why": "Same brand and website, different street and zip. A second store."
+  },
+  {
+   "pair_key": "list_b-008~list_b-002",
+   "truth": "new",
+   "why": "Same brand, different street and zip. A second store."
+  },
+  {
+   "pair_key": "list_c-002~list_a-008",
+   "truth": "duplicate",
+   "why": "Same company, same phone, same domain. One row carries the street address, the other the PO box."
+  },
+  {
+   "pair_key": "list_c-007~list_c-004",
+   "truth": "duplicate",
+   "why": "Same street, same suite, same phone, same website. The practice trades under a second name."
+  },
+  {
+   "pair_key": "list_d-005~1",
+   "truth": "new",
+   "why": "2650 Metropolitan Pkwy SW against 218 Peachtree St NW. A different store."
+  },
+  {
+   "pair_key": "list_d-005~list_a-001",
+   "truth": "new",
+   "why": "Different street entirely. A different store."
+  },
+  {
+   "pair_key": "list_d-005~list_a-002",
+   "truth": "new",
+   "why": "Different street entirely. A different store."
+  },
+  {
+   "pair_key": "list_d-005~list_b-001",
+   "truth": "new",
+   "why": "Different street entirely. A different store."
+  },
+  {
+   "pair_key": "list_d-007~list_b-007",
+   "truth": "duplicate",
+   "why": "Same company name, same phone, same domain, same town. The address lost its street number."
+  },
+  {
+   "pair_key": "list_d-007~list_d-002",
+   "truth": "duplicate",
+   "why": "Same company, same phone, same domain. One row spells the address as a cross street."
+  }
+ ]
+}

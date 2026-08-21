@@ -1,5 +1,5 @@
-# Datamart contracts. One row per record on either side of the match,
-# which is exactly one more than the pipeline should ever import.
+# Datamart contracts. What BI reads: what happened to the load, and what
+# the tiebreak step cost.
 version: 2
 
 models:
@@ -12,3 +12,17 @@ models:
         tests: [not_null]
       - name: source
         tests: [not_null]
+
+  - name: dm_import_summary
+    description: Records by status and decider, one row per combination.
+    columns:
+      - name: records
+        tests: [not_null]
+
+  - name: dm_tiebreak_scorecard
+    description: >
+      What the model said and what it cost, by review band. Accuracy against
+      the golden set is scored in scripts/scenario.py, not here.
+    columns:
+      - name: band_reason
+        tests: [unique, not_null]

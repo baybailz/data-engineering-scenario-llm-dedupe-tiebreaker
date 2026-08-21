@@ -1,0 +1,4 @@
+band,name_sim_min,name_sim_max,addr_sim_min,addr_sim_max,hard_key_required,band_note
+review_weak_address,0.80,1.00,0.55,1.00,false,The name agrees. The address does not settle it.
+review_hard_key_only,0.80,1.00,0.00,1.00,true,Phone or domain agrees. The street number does not.
+review_weak_name,0.55,0.80,0.92,1.00,false,Same door. The name does not read like the same company.

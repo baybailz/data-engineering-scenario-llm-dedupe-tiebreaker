@@ -18,3 +18,17 @@ data_tests:
       score and inflate the duplicate report.
     config:
       tags: ['scenario']
+
+  - name: assert_no_auto_pair_asked
+    description: >
+      Fails the build if a pair the rules already decided has a model call
+      against it. Rules first is a property, not a comment.
+    config:
+      tags: ['scenario']
+
+  - name: assert_review_never_imported
+    description: >
+      Fails the build if a needs_review record reaches dim_company. Held
+      records are held.
+    config:
+      tags: ['scenario']

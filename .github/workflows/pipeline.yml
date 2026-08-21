@@ -1,5 +1,8 @@
 # One dispatchable workflow = one pipeline run:
-# land the next file -> dbt build -> publish JSON for the page.
+# land the next file -> build the review band -> ask the model about it
+# -> build everything downstream -> publish JSON for the page.
+# Two dbt invocations, one workflow: the second build needs a seed the first
+# build's output tells us how to write.
 # Fails closed: a red build commits nothing.
 name: pipeline
 
@@ -25,6 +28,7 @@ jobs:
     env:
       ACTION: ${{ inputs.action || 'load_next' }}
       DBT_PROFILES_DIR: .
+      OLLAMA_MODEL: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,13 +42,28 @@ jobs:
         shell: bash
         run: python scripts/run.py --action "$ACTION" 2>&1 | tee /tmp/python.log
 
-      - name: dbt build (seeds + models + tests)
+      - name: dbt build the review band
+        shell: bash
+        run: |
+          FLAGS=""; [ "$ACTION" = "reset" ] && FLAGS="--full-refresh"
+          dbt build --select +trn_pair_band $FLAGS --no-use-colors 2>&1 | tee /tmp/dbt.log
+
+      - uses: ./.github/actions/ollama
+        if: inputs.action != 'reset'
+        with:
+          model: ${{ env.OLLAMA_MODEL }}
+
+      - name: Tiebreak the review band (LLM)
+        shell: bash
+        run: python scripts/tiebreak.py --action "$ACTION" 2>&1 | tee -a /tmp/python.log
+
+      - name: dbt build everything downstream
         shell: bash
         run: |
           SELECT=$(python -c "import json;print(json.load(open('docs/scenario.json'))['dbt_select'])")
           FLAGS=""; [ "$ACTION" = "reset" ] && FLAGS="--full-refresh"
           echo "+ dbt build --select $SELECT $FLAGS"
-          dbt build --select "$SELECT" $FLAGS --no-use-colors 2>&1 | tee /tmp/dbt.log
+          dbt build --select "$SELECT" $FLAGS --no-use-colors 2>&1 | tee -a /tmp/dbt.log
 
       - name: Export JSON for the page
         run: python scripts/export_json.py --action "$ACTION" --python-log /tmp/python.log --dbt-log /tmp/dbt.log
@@ -53,7 +72,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state seeds docs/data
+          git add state seeds docs/data scenario.duckdb
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "pipeline: $ACTION ($(date -u +%FT%TZ))"
+          git pull --rebase -X theirs origin main || true
           git push

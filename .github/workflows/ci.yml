@@ -1,12 +1,19 @@
 # Every pull request: lint the SQL and build the whole project with its tests
-# against a throwaway DuckDB. Nothing merges red.
+# against a throwaway DuckDB. No model is called here: CI rebuilds from the
+# committed seeds/llm_verdict.csv, so the build is deterministic and free.
+# Nothing merges red.
 name: ci
 
 on:
   pull_request:
   push:
     branches: [main]
-    paths-ignore: ["docs/data/**", "state/**", "seeds/purchased_company.csv"]
+    paths-ignore:
+      - "docs/data/**"
+      - "state/**"
+      - "seeds/purchased_company.csv"
+      - "seeds/llm_verdict.csv"
+      - "scenario.duckdb"
 
 permissions:
   contents: read

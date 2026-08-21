@@ -1,82 +1,93 @@
 {
- "name": "list_b",
+ "name": "list_a",
  "rows": [
   {
-   "company_name": "7-11",
-   "address_1": "218 Peachtree NW",
+   "company_name": "7-Eleven",
+   "address_1": "218 Peachtree Street Northwest",
    "address_2": "",
    "address_3": "",
    "city": "Atlanta",
    "state": "GA",
-   "zip": "",
-   "website": "",
+   "zip": "30303",
+   "website": "7-eleven.com",
    "primary_phone_number": "404-555-0100"
   },
   {
-   "company_name": "Home Depot #123",
-   "address_1": "2455 Paces Ferry Rd SE",
+   "company_name": "711",
+   "address_1": "218 Peachtree St NW",
+   "address_2": "",
+   "address_3": "",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "website": "",
+   "primary_phone_number": "4045550100"
+  },
+  {
+   "company_name": "7-Eleven, Inc.",
+   "address_1": "218 Peachtree St",
+   "address_2": "Suite 100",
+   "address_3": "",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "website": "www.7-eleven.com",
+   "primary_phone_number": ""
+  },
+  {
+   "company_name": "7-Eleven",
+   "address_1": "1234 Peachtree St SE",
+   "address_2": "",
+   "address_3": "",
+   "city": "Atlanta",
+   "state": "GA",
+   "zip": "30303",
+   "website": "",
+   "primary_phone_number": "404-555-0199"
+  },
+  {
+   "company_name": "The Home Depot",
+   "address_1": "2455 Paces Ferry Rd Southeast",
    "address_2": "",
    "address_3": "",
    "city": "Atlanta",
    "state": "GA",
    "zip": "30339",
-   "website": "",
-   "primary_phone_number": "770.433.8211"
+   "website": "homedepot.com",
+   "primary_phone_number": "(770) 433-8211"
   },
   {
-   "company_name": "Piedmont Coffee",
+   "company_name": "Piedmont Coffee Co",
    "address_1": "500 10th St NW",
    "address_2": "",
    "address_3": "",
    "city": "Atlanta",
    "state": "GA",
    "zip": "30318",
-   "website": "www.piedmontcoffee.com",
-   "primary_phone_number": ""
+   "website": "piedmontcoffee.com",
+   "primary_phone_number": "404-555-0142"
   },
   {
-   "company_name": "Delta Airlines",
-   "address_1": "1030 Delta Blvd",
+   "company_name": "Blue Heron Analytics",
+   "address_1": "890 Ponce de Leon Ave NE",
    "address_2": "",
    "address_3": "",
    "city": "Atlanta",
    "state": "GA",
-   "zip": "30354",
-   "website": "delta.com",
-   "primary_phone_number": "404-715-2600"
+   "zip": "30306",
+   "website": "blueheron.io",
+   "primary_phone_number": "404-555-0177"
   },
   {
-   "company_name": "Sunrise Bakery",
-   "address_1": "77 Marietta St NW",
+   "company_name": "Chick-fil-A",
+   "address_1": "PO Box 725489",
    "address_2": "",
    "address_3": "",
    "city": "Atlanta",
    "state": "GA",
-   "zip": "30303",
-   "website": "sunrisebakeryatl.com",
-   "primary_phone_number": "404-555-0161"
-  },
-  {
-   "company_name": "Sunrise Bakery LLC",
-   "address_1": "77 Marietta Street NW",
-   "address_2": "",
-   "address_3": "",
-   "city": "Atlanta",
-   "state": "GA",
-   "zip": "30303",
-   "website": "",
-   "primary_phone_number": "404-555-0161"
-  },
-  {
-   "company_name": "Rockdale Paper Supply",
-   "address_1": "1100 Sigman Road",
-   "address_2": "",
-   "address_3": "",
-   "city": "Conyers",
-   "state": "GA",
-   "zip": "30012",
-   "website": "rockdalepaper.com",
-   "primary_phone_number": "770-555-0128"
+   "zip": "30349",
+   "website": "chick-fil-a.com",
+   "primary_phone_number": "404-765-8000"
   }
  ]
 }

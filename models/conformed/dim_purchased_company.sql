@@ -1,5 +1,7 @@
 -- Deliverable 3: the clean insert set, mapped to the CRM schema.
--- Only status = 'new'. New company_ids continue the CRM sequence.
+-- Only status = 'new'. A needs_review record is not here, so it never
+-- reaches dim_company; it waits in dim_review_queue instead.
+-- New company_ids continue the CRM sequence.
 
 with new_records as (
     select * from {{ ref('dim_record_status') }}
@@ -31,6 +33,7 @@ select
     new_records.website,
     cast(null as varchar) as primary_contact,
     new_records.source_file,
+    new_records.decided_by,
     new_records.record_key as source_record_key,
     current_timestamp as dbt_run_timestamp
 from new_records
