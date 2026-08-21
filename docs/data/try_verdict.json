@@ -1,0 +1,28 @@
+{
+ "verdict": "duplicate",
+ "confidence": 0.95,
+ "reason": "Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",
+ "model": "qwen2.5:3b",
+ "prompt_version": "ca0fe08f9c5f",
+ "latency_ms": 18730,
+ "tok_per_s": 14.4,
+ "record_a": {
+  "name": "Chick-fil-A",
+  "address": "PO Box 725489",
+  "city": "Atlanta",
+  "state": "GA",
+  "zip": "30349",
+  "phone": "404-765-8000",
+  "website": "chick-fil-a.com"
+ },
+ "record_b": {
+  "name": "Chick-fil-A",
+  "address": "5200 Buffington Road",
+  "city": "Atlanta",
+  "state": "GA",
+  "zip": "30349",
+  "phone": "(404) 765-8000",
+  "website": "www.chick-fil-a.com"
+ },
+ "at": "2026-08-21T22:02:57+00:00"
+}
