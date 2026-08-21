@@ -260,7 +260,7 @@ window.SLIDES = [
         narrow, not that the model is clever. It abstains on
         ${Math.round((SC.needs_human_rate || 0) * 100)}% of the band, which is the point rather
         than a defect: those records are held, not guessed at. It generates at
-        ${SC.tok_per_s ?? '—'} tokens a second where the last run happened and answers a few dozen
-        pairs a load in ${SC.seconds_last_run ?? '—'} seconds of wall clock. It is a tiebreaker.
-        The matching is still the rules' job.</p>`;}},
+        ${SC.tok_per_s ?? '—'} tokens a second on the free runner and clears the band in
+        ${SC.seconds_last_run ?? '—'} seconds. It is a tiebreaker. The matching is still the
+        rules' job.</p>`;}},
 ];
