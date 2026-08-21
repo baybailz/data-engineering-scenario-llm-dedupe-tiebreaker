@@ -55,10 +55,14 @@ admitted **3 duplicate companies** into master data.
 Seventeen labelled pairs is a golden set, not a benchmark; a perfect score means the band
 is narrow, not that the model is clever.
 
-Observed on `ubuntu-latest`, one file, weights served from the actions cache: the whole
-workflow took **118 s** end to end — 31 s to install Ollama and start it, 54 s of tiebreak
-for 5 calls, 13 s of dbt across both builds. The live numbers are on the page and in
-`docs/data/scorecard.json`, published by the run itself rather than typed here.
+Observed on `ubuntu-latest`, one file per run, CPU only. `qwen2.5:3b` generates at
+**8.4 tok/s** there, and one question costs about **12 s** of wall clock. Two runs so far:
+**118 s** and **163 s** end to end, the difference being the Ollama install and cache
+restore (31 s cold, 66 s warm) rather than the model. dbt is 13–15 s across both builds.
+
+Every one of those numbers is published by the run itself into
+`state/tiebreak_last.json` and `docs/data/scorecard.json`; the page reads them, and so
+does this paragraph.
 
 ## Layout
 
