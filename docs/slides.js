@@ -70,7 +70,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .tryrow .spacer{flex:1}
 </style>`);
 
-let BANDS = null, TB = null, SC = null, EX = null;
+let BANDS = null, TB = null, SC = null, EX = null, PUBLISHED = null;
 const grab = (name, set) => fetch(`data/${name}?t=${Date.now()}`, {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null).then(d => {set(d); S.render();}).catch(() => {});
 /* Re-fetched after every run: panels.js calls this from afterRun, since the
@@ -80,6 +80,7 @@ window.reloadScenarioData = () => {
   grab('tiebreak.json', d => TB = d);
   grab('scorecard.json', d => SC = d);
   grab('try_examples.json', d => {EX = d; useExamples();});
+  grab('try_verdict.json', d => PUBLISHED = d);
 };
 window.reloadScenarioData();
 
@@ -136,7 +137,8 @@ const TRY_FIELDS = [['name', 'company'], ['address', 'address'], ['city', 'city'
                     ['website', 'website']];
 const BAND_BADGE = {auto_duplicate: 'b-dup', auto_new: 'b-new', review: 'b-hold',
                     not_a_candidate: 'b-crm'};
-let TRY = {a: {...BLANK}, b: {...BLANK}, pick: '', verdict: null, status: '', engine: null};
+let TRY = {a: {...BLANK}, b: {...BLANK}, pick: '', verdict: null, status: '',
+           busy: false, engine: null};
 
 /* The aliases the stage models join on, shipped with the examples so the
    browser normalises names the same way the warehouse does. */
@@ -205,11 +207,12 @@ function tryOutHtml(){
 function tryAskHtml(){
   const result = TRYIT.evaluate(TRY.a, TRY.b, cutoffs());
   if (result.pair_band !== 'review') {
-    return `<div class="tryrow"><span class="hint">The model is never asked.
-      ${result.is_candidate ? 'The rules settle this pair' : 'No blocking key agrees, so the pair is never scored'}
-      · <span class="mono">${S.esc(result.band_reason)}</span>.</span></div>`;
+    return `<div class="tryrow"><span class="hint">The model is never asked${result.is_candidate
+      ? `: the rules settle this pair · <span class="mono">${S.esc(result.band_reason)}</span>`
+      : ': the pair is never a candidate, so it is never scored'}.</span></div>`;
   }
-  const busy = TRY.status && !TRY.verdict;
+  const answer = TRY.verdict || publishedVerdict();
+  const busy = TRY.busy;
   const ci = S.token()
     ? `<button class="btn btn-primary" data-try-ci ${busy ? 'disabled' : ''}>Ask the model on CI
         <span class="arr">→</span></button>`
@@ -221,7 +224,17 @@ function tryAskHtml(){
         ? `CI runs ${S.esc(TB?.model || 'qwen2.5:3b')} on the runner and commits the answer.`
         : 'Nothing downloads until you press it.'}</span></div>
     ${TRY.status ? `<div class="trysay">${S.esc(TRY.status)}</div>` : ''}
-    ${TRY.verdict ? verdictCard(TRY.verdict) : ''}`;
+    ${answer ? verdictCard(answer) : ''}`;
+}
+
+/* The last pair the pipeline was asked about from this widget. If it is the
+   pair on screen, the answer is already published and there is nothing to ask. */
+const sameRecord = (left, right) => !!left && !!right
+  && TRY_FIELDS.every(([field]) => (left[field] ?? '') === (right[field] ?? ''));
+function publishedVerdict(){
+  if (!PUBLISHED) return null;
+  if (!sameRecord(PUBLISHED.record_a, TRY.a) || !sameRecord(PUBLISHED.record_b, TRY.b)) return null;
+  return {...PUBLISHED, source: `${PUBLISHED.model} on the CI runner`};
 }
 
 const VB = {duplicate: 'b-dup', new: 'b-new', needs_human: 'b-hold'};
@@ -267,6 +280,7 @@ document.addEventListener('input', event => {
   if (!input) return;
   TRY[input.dataset.side][input.dataset.field] = input.value;
   TRY.verdict = null; TRY.status = '';
+  if (TRY.busy) return;  // a run in flight is about the records it was given
   paintTry();
 });
 document.addEventListener('change', event => {
@@ -285,14 +299,19 @@ document.addEventListener('click', event => {
 /* Path 1: the owner dispatches the real workflow. Same script, same model, one
    pair. The run writes docs/data/try_verdict.json and nothing else. */
 async function askOnCI(){
-  if (S.running) return;
+  if (S.running || TRY.busy) return;
+  TRY.busy = true;
   setStatus('Dispatching tiebreak_pair…');
-  await S.runPipeline('tiebreak_pair', {record_a: JSON.stringify(TRY.a),
-                                        record_b: JSON.stringify(TRY.b)});
-  const published = await fetchVerdict();
-  if (!published) {setStatus('The run finished but no verdict was published.'); return;}
-  TRY.verdict = {...published, source: `${published.model} on the CI runner`};
-  setStatus('');
+  try {
+    await S.runPipeline('tiebreak_pair', {record_a: JSON.stringify(TRY.a),
+                                          record_b: JSON.stringify(TRY.b)});
+    const published = await fetchVerdict();
+    if (!published) throw new Error('the run finished but published no verdict');
+    TRY.verdict = {...published, source: `${published.model} on the CI runner`};
+    TRY.busy = false; setStatus('');
+  } catch (err) {
+    TRY.busy = false; setStatus(`Could not get an answer from CI: ${err.message}.`);
+  }
 }
 
 async function fetchVerdict(){
@@ -313,12 +332,14 @@ async function fetchVerdict(){
    the same prompt and through the same parser. It is a smaller model than the
    pipeline's and the card says so. */
 async function askInBrowser(){
+  if (TRY.busy) return;
   if (!navigator.gpu) {
     setStatus('This browser has no WebGPU, so the model cannot run here. '
       + 'The dim_llm_verdict tab has every verdict the pipeline has already given.');
     return;
   }
   if (!TB?.template) {setStatus('The prompt has not been published yet.'); return;}
+  TRY.busy = true;
   try {
     setStatus(`Loading ${WEBLLM_MODEL}…`);
     const webllm = await import(WEBLLM_CDN);
@@ -344,11 +365,11 @@ async function askInBrowser(){
     TRY.verdict = {...answer, model: WEBLLM_MODEL,
                    prompt_version: TB.version, latency_ms: Math.round(performance.now() - started),
                    source: `Qwen2.5-0.5B in your browser (the CI pipeline uses ${TB.model || 'qwen2.5:3b'})`};
-    setStatus('');
+    TRY.busy = false; setStatus('');
   } catch (err) {
     // WebGPU failures come back as a paragraph. One line is the whole message.
     const first = String(err?.message || err).split('. ')[0];
-    setStatus(`Could not run the model here: ${first.slice(0, 140)}.`);
+    TRY.busy = false; setStatus(`Could not run the model here: ${first.slice(0, 140)}.`);
   }
 }
 
