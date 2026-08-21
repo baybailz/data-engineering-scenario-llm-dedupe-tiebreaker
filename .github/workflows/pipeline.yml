@@ -13,7 +13,17 @@ on:
         description: "What to do"
         type: choice
         default: load_next
-        options: [load_next, reset]
+        options: [load_next, reset, tiebreak_pair]
+      record_a:
+        description: "tiebreak_pair only: record A as JSON"
+        type: string
+        required: false
+        default: ""
+      record_b:
+        description: "tiebreak_pair only: record B as JSON"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +34,7 @@ concurrency:
 
 jobs:
   run:
+    if: inputs.action != 'tiebreak_pair'
     runs-on: ubuntu-latest
     env:
       ACTION: ${{ inputs.action || 'load_next' }}
@@ -75,5 +86,44 @@ jobs:
           git add state seeds docs/data scenario.duckdb
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "pipeline: $ACTION ($(date -u +%FT%TZ))"
+          git pull --rebase -X theirs origin main || true
+          git push
+
+  # The page's "try two records" widget. Same prompt, same model, one pair.
+  # It writes docs/data/try_verdict.json and nothing else, so a question asked
+  # from the page cannot move the demo's queue, seeds or warehouse.
+  try_pair:
+    if: inputs.action == 'tiebreak_pair'
+    runs-on: ubuntu-latest
+    env:
+      OLLAMA_MODEL: qwen2.5:3b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Nothing to land
+        run: python scripts/run.py --action tiebreak_pair
+
+      - uses: ./.github/actions/ollama
+        with:
+          model: ${{ env.OLLAMA_MODEL }}
+
+      - name: Ask the model about the pair
+        env:
+          RECORD_A: ${{ inputs.record_a }}
+          RECORD_B: ${{ inputs.record_b }}
+        run: python scripts/tiebreak.py --pair "$RECORD_A" "$RECORD_B"
+
+      - name: Commit the verdict
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/try_verdict.json
+          git diff --cached --quiet && echo "nothing changed" && exit 0
+          git commit -m "tiebreak_pair: one pair from the page ($(date -u +%FT%TZ))"
           git pull --rebase -X theirs origin main || true
           git push

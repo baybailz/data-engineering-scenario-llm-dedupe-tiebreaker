@@ -10,6 +10,13 @@ the sentence behind it.
 presentation and a working console. The Load button dispatches a GitHub Actions workflow
 that runs the real pipeline, calls the real model, and publishes the result back to the page.
 
+**Try two records.** The `try it` tab runs the matcher in the page. `docs/tryit.js` ports the
+normalising macros, the scoring and the banding, and agrees with DuckDB's
+`jaro_winkler_similarity` to the last decimal on every pair the pipeline has scored. Type over
+a field and the band moves. A pair that lands in `review` can be dispatched to `qwen2.5:3b` on
+the runner, or answered by `Qwen2.5-0.5B` in your own browser on the same prompt. Nothing
+outside the review band is ever asked, there as here.
+
 ## The hard part
 
 The rules ask for name **and** address, with a matching street number. That is the right
@@ -78,6 +85,7 @@ models/conformed/  dim_company · dim_record_status · dim_company_duplicates
 models/datamart/   dm_import_summary · dm_tiebreak_scorecard · dm_naive_import
 tests/             no auto-band pair was asked · no held record was imported
 docs/              the presentation and console, published by Pages
+                   tryit.js is the matcher, ported to the browser
 ```
 
 ## Run it

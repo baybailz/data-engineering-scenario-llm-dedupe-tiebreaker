@@ -188,6 +188,12 @@ function panelScorecard(){
   </div>`;
 }
 
+// The interactive matcher. tryWidget() lives in slides.js, which loads first,
+// so the slide and this tab are one widget with one piece of state.
+function panelTryIt(){
+  return tryWidget();
+}
+
 window.PANELS = {
   tabs: [
     {key:'incoming', label:'incoming/*.csv', count:() => S.D.next?.name ? S.D.next.rows.length : 0},
@@ -196,16 +202,22 @@ window.PANELS = {
     {key:'verdicts', label:'dim_llm_verdict', count:() => (S.D.tables.dim_llm_verdict || []).length},
     {key:'queue', label:'dim_review_queue', count:() => (S.D.tables.dim_review_queue || []).length},
     {key:'scorecard', label:'scorecard', count:() => SC?.review_pairs || 0},
+    {key:'tryit', label:'try it'},
   ],
   render: {incoming: panelIncoming, company: panelCompany, dupes: panelDupes,
-           verdicts: panelVerdicts, queue: panelQueue, scorecard: panelScorecard},
+           verdicts: panelVerdicts, queue: panelQueue, scorecard: panelScorecard,
+           tryit: panelTryIt},
   afterRun: action => {
+    // A pair asked from the widget lands one JSON file. Nothing else moved, so
+    // the console stays where it was.
+    if (action === 'tiebreak_pair') return 'tryit';
     const ids = (S.D.tables.dim_company || []).map(c => c.company_id);
     freshIds = seenIds ? new Set(ids.filter(id => !seenIds.has(id))) : new Set();
     window.reloadScenarioData();
     return action === S.CFG.actions.reset ? 'incoming' : 'verdicts';
   },
   toast: (action, before, after) => {
+    if (action === 'tiebreak_pair') return 'The model answered your pair';
     if (action === S.CFG.actions.reset) return 'Demo reset ↺';
     const parts = [], add = (n, w) => {if (n > 0) parts.push(`<b>${n}</b> ${w}`);};
     add((after.companies_total ?? 0) - (before.companies_total ?? 0), 'new companies imported');

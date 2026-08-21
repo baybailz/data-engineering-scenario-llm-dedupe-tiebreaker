@@ -1,0 +1,197 @@
+{
+ "aliases": "alias,canonical_name\n711,7-Eleven\n7-11,7-Eleven\nThe Home Depot,Home Depot\nDelta Airlines,Delta Air Lines\n",
+ "pairs": [
+  {
+   "pair_key": "list_a-008~4",
+   "band": "review",
+   "band_reason": "review_hard_key_only",
+   "label": "Chick-fil-A vs Chick-fil-A",
+   "a": {
+    "name": "Chick-fil-A",
+    "address": "PO Box 725489",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30349",
+    "phone": "404-765-8000",
+    "website": "chick-fil-a.com"
+   },
+   "b": {
+    "name": "Chick-fil-A",
+    "address": "5200 Buffington Road",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30349",
+    "phone": "(404) 765-8000",
+    "website": "www.chick-fil-a.com"
+   }
+  },
+  {
+   "pair_key": "list_b-008~2",
+   "band": "review",
+   "band_reason": "review_weak_address",
+   "label": "Home Depot vs Home Depot",
+   "a": {
+    "name": "Home Depot",
+    "address": "3535 Peachtree Rd NE",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30326",
+    "phone": "404-555-0166",
+    "website": "homedepot.com"
+   },
+   "b": {
+    "name": "Home Depot",
+    "address": "2455 Paces Ferry Road SE",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30339",
+    "phone": "770-433-8211",
+    "website": "www.homedepot.com"
+   }
+  },
+  {
+   "pair_key": "list_b-008~list_a-005",
+   "band": "review",
+   "band_reason": "review_weak_address",
+   "label": "Home Depot vs The Home Depot",
+   "a": {
+    "name": "Home Depot",
+    "address": "3535 Peachtree Rd NE",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30326",
+    "phone": "404-555-0166",
+    "website": "homedepot.com"
+   },
+   "b": {
+    "name": "The Home Depot",
+    "address": "2455 Paces Ferry Rd Southeast",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30339",
+    "phone": "(770) 433-8211",
+    "website": "homedepot.com"
+   }
+  },
+  {
+   "pair_key": "list_b-001~list_a-003",
+   "band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "label": "7-11 vs 7-Eleven, Inc.",
+   "a": {
+    "name": "7-11",
+    "address": "218 Peachtree NW",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": null,
+    "phone": "404-555-0100",
+    "website": null
+   },
+   "b": {
+    "name": "7-Eleven, Inc.",
+    "address": "218 Peachtree St Suite 100",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "phone": null,
+    "website": "www.7-eleven.com"
+   }
+  },
+  {
+   "pair_key": "list_a-003~1",
+   "band": "auto_duplicate",
+   "band_reason": "the rules already agree",
+   "label": "7-Eleven, Inc. vs 7-Eleven",
+   "a": {
+    "name": "7-Eleven, Inc.",
+    "address": "218 Peachtree St Suite 100",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "phone": null,
+    "website": "www.7-eleven.com"
+   },
+   "b": {
+    "name": "7-Eleven",
+    "address": "218 Peachtree Street NW",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "phone": "(404) 555-0100",
+    "website": "www.7-eleven.com"
+   }
+  },
+  {
+   "pair_key": "list_a-008~5",
+   "band": "auto_new",
+   "band_reason": "nothing close enough",
+   "label": "Chick-fil-A vs Coca-Cola",
+   "a": {
+    "name": "Chick-fil-A",
+    "address": "PO Box 725489",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30349",
+    "phone": "404-765-8000",
+    "website": "chick-fil-a.com"
+   },
+   "b": {
+    "name": "Coca-Cola",
+    "address": "1 Coca-Cola Plaza NW",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30313",
+    "phone": "(404) 676-2121",
+    "website": "www.coca-cola.com"
+   }
+  },
+  {
+   "pair_key": "list_b-005~list_a-008",
+   "band": "auto_new",
+   "band_reason": "nothing close enough",
+   "label": "Sunrise Bakery vs Chick-fil-A",
+   "a": {
+    "name": "Sunrise Bakery",
+    "address": "77 Marietta St NW",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "phone": "404-555-0161",
+    "website": "sunrisebakeryatl.com"
+   },
+   "b": {
+    "name": "Chick-fil-A",
+    "address": "PO Box 725489",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30349",
+    "phone": "404-765-8000",
+    "website": "chick-fil-a.com"
+   }
+  },
+  {
+   "pair_key": "list_b-006~list_a-008",
+   "band": "auto_new",
+   "band_reason": "nothing close enough",
+   "label": "Sunrise Bakery LLC vs Chick-fil-A",
+   "a": {
+    "name": "Sunrise Bakery LLC",
+    "address": "77 Marietta Street NW",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30303",
+    "phone": "404-555-0161",
+    "website": null
+   },
+   "b": {
+    "name": "Chick-fil-A",
+    "address": "PO Box 725489",
+    "city": "Atlanta",
+    "state": "GA",
+    "zip": "30349",
+    "phone": "404-765-8000",
+    "website": "chick-fil-a.com"
+   }
+  }
+ ]
+}
