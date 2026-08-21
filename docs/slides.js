@@ -206,9 +206,9 @@ function tryOutHtml(){
 function tryAskHtml(){
   const result = TRYIT.evaluate(TRY.a, TRY.b, cutoffs());
   if (result.pair_band !== 'review') {
-    return `<div class="tryrow"><span class="hint">The model is never asked.
-      ${result.is_candidate ? 'The rules settle this pair' : 'No blocking key agrees, so the pair is never scored'}
-      · <span class="mono">${S.esc(result.band_reason)}</span>.</span></div>`;
+    return `<div class="tryrow"><span class="hint">The model is never asked${result.is_candidate
+      ? `: the rules settle this pair · <span class="mono">${S.esc(result.band_reason)}</span>`
+      : ': the pair is never a candidate, so it is never scored'}.</span></div>`;
   }
   const answer = TRY.verdict || publishedVerdict();
   const busy = TRY.status && !TRY.verdict;
