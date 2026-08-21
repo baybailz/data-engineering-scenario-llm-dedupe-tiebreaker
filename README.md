@@ -48,15 +48,17 @@ review band has a model call against it.
 
 ## What it scored
 
-Last full load, `qwen2.5:3b`, 17 review pairs against the golden set:
-precision 1.00, recall 1.00, F1 1.00, and `needs_human` on 18% of the band.
-Rules alone would have admitted **3 duplicate companies** into master data.
+Full load, `qwen2.5:3b`, 17 review pairs against the golden set: precision 1.00,
+recall 1.00, F1 1.00, and `needs_human` on 18% of the band. Rules alone would have
+admitted **3 duplicate companies** into master data.
 
 Seventeen labelled pairs is a golden set, not a benchmark; a perfect score means the band
-is narrow, not that the model is clever. On this box the model answered at **31 tok/s**
-and about **10.4 s per call**, six calls in **59 s** for the last file. Budget for a run is
-one file, and the whole workflow stays inside three minutes on `ubuntu-latest` once the
-weights are in the actions cache.
+is narrow, not that the model is clever.
+
+Observed on `ubuntu-latest`, one file, weights served from the actions cache: the whole
+workflow took **118 s** end to end — 31 s to install Ollama and start it, 54 s of tiebreak
+for 5 calls, 13 s of dbt across both builds. The live numbers are on the page and in
+`docs/data/scorecard.json`, published by the run itself rather than typed here.
 
 ## Layout
 

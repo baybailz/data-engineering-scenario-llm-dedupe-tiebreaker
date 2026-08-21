@@ -193,6 +193,7 @@ def extra(ctx) -> dict:
         "avg_latency_ms": int(latency) if latency else None,
         "seconds_last_run": stats.get("seconds"),
         "asked_last_run": stats.get("asked"),
+        "tok_per_s": stats.get("tok_per_s"),
         "counterfactual": {
             "records_admitted": len(admitted),
             "companies": sorted(set(admitted.values())),

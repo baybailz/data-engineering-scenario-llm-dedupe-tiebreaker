@@ -177,7 +177,7 @@ function panelScorecard(){
       ${stat('F1', num(SC.f1), `${SC.answered} pairs answered`)}
       ${stat('needs_human', pct(SC.needs_human_rate), `${SC.abstained} of ${SC.review_pairs} pairs`)}
       ${stat('wrong answers', SC.false_positive + SC.false_negative, 'on the pairs it did answer')}
-      ${stat('last run', `${SC.seconds_last_run ?? '—'} s`, `${SC.asked_last_run ?? 0} calls · ${SC.avg_latency_ms ?? '—'} ms each`)}
+      ${stat('last run', `${SC.seconds_last_run ?? '—'} s`, `${SC.asked_last_run ?? 0} calls · ${SC.tok_per_s ?? '—'} tok/s`)}
     </div>
     <div class="loadbar"><span class="hint"><b>Rules only</b> would have treated the whole review
       band as new and imported it. That admits
