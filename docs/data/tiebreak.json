@@ -2,5 +2,25 @@
  "template": "You are resolving company records for a CRM. Two records are below.\nDecide whether they are the SAME company at the SAME location.\n\nRules you must apply:\n- A different street number on the same street is a DIFFERENT location: new.\n- A different city or a different zip with a different street is: new.\n- A PO box, a suite, or a cross street with no number is a way of writing the\n  SAME address when the phone number or the website already agree: duplicate.\n- The same phone number AND the same website is strong evidence of the same\n  company, but it does not settle a second branch of a chain.\n- If the records genuinely do not settle it, answer needs_human.\n\nRecord A\n  name:    {a_name}\n  address: {a_address}\n  city:    {a_city}\n  state:   {a_state}\n  zip:     {a_zip}\n  phone:   {a_phone}\n  domain:  {a_domain}\n\nRecord B\n  name:    {b_name}\n  address: {b_address}\n  city:    {b_city}\n  state:   {b_state}\n  zip:     {b_zip}\n  phone:   {b_phone}\n  domain:  {b_domain}\n\nAnswer with JSON only, exactly this shape:\n{\"verdict\": \"duplicate\" | \"new\" | \"needs_human\", \"confidence\": 0.0-1.0, \"reason\": \"<one sentence>\"}\n",
  "version": "ca0fe08f9c5f",
  "model": "qwen2.5:3b",
- "example": null
+ "example": {
+  "pair_key": "list_a-008~4",
+  "record_key": "list_a-008",
+  "source_file": "list_a",
+  "company_name": "Chick-fil-A",
+  "address_1": "PO Box 725489",
+  "matched_side": "crm",
+  "matched_name": "Chick-fil-A",
+  "matched_address": "5200 Buffington Road",
+  "name_similarity": 1.0,
+  "address_similarity": 0.355,
+  "band_reason": "review_hard_key_only",
+  "verdict": "duplicate",
+  "confidence": 0.9,
+  "reason": "Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",
+  "model": "qwen2.5:3b",
+  "prompt_version": "ca0fe08f9c5f",
+  "latency_ms": 10875,
+  "decided_at": "2026-08-21T19:59:53+00:00",
+  "dbt_run_timestamp": "2026-08-21 19:59:57.638000+00:00"
+ }
 }

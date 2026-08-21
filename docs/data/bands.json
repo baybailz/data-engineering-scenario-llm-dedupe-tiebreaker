@@ -1,5 +1,550 @@
 {
- "pairs": [],
+ "pairs": [
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "7-Eleven",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "711",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "711",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 0.9206,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "7-Eleven, Inc.",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 0.9206,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "7-Eleven, Inc.",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 0.9206,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "7-Eleven, Inc.",
+   "matched": "711"
+  },
+  {
+   "x": 1.0,
+   "y": 1.0,
+   "band": "auto_duplicate",
+   "reason": "the rules already agree",
+   "name": "The Home Depot",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6146,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5056,
+   "y": 0.5164,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4942,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.412,
+   "y": 0.6042,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6146,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "711",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5056,
+   "y": 0.5164,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "711",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4942,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "711",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.412,
+   "y": 0.6042,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "711",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6447,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven, Inc.",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5056,
+   "y": 0.4944,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven, Inc.",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4287,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven, Inc.",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.412,
+   "y": 0.5361,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven, Inc.",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6835,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5056,
+   "y": 0.5579,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4426,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.412,
+   "y": 0.519,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "7-Eleven",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6146,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.3889,
+   "y": 0.4535,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4606,
+   "y": 0.4738,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.5444,
+   "y": 0.5084,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6146,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6146,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "711"
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6447,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "7-Eleven, Inc."
+  },
+  {
+   "x": 0.4472,
+   "y": 0.6835,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "The Home Depot",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4611,
+   "y": 0.6802,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.5794,
+   "y": 0.4615,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5492,
+   "y": 0.554,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.4601,
+   "y": 0.582,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.5704,
+   "y": 0.5206,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4611,
+   "y": 0.6802,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4611,
+   "y": 0.6802,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "711"
+  },
+  {
+   "x": 0.4611,
+   "y": 0.5516,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "7-Eleven, Inc."
+  },
+  {
+   "x": 0.4611,
+   "y": 0.5738,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.5794,
+   "y": 0.4615,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Piedmont Coffee Co",
+   "matched": "The Home Depot"
+  },
+  {
+   "x": 0.5583,
+   "y": 0.581,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.5222,
+   "y": 0.5571,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.6611,
+   "y": 0.5389,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.5015,
+   "y": 0.4649,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "Chick-fil-A"
+  },
+  {
+   "x": 0.4685,
+   "y": 0.5482,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.5583,
+   "y": 0.581,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.5583,
+   "y": 0.581,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "711"
+  },
+  {
+   "x": 0.5583,
+   "y": 0.548,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "7-Eleven, Inc."
+  },
+  {
+   "x": 0.5583,
+   "y": 0.5389,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.5222,
+   "y": 0.5571,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "The Home Depot"
+  },
+  {
+   "x": 0.4627,
+   "y": 0.4552,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Blue Heron Analytics",
+   "matched": "Piedmont Coffee Co"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4227,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4606,
+   "y": 0.4114,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "Home Depot"
+  },
+  {
+   "x": 0.5374,
+   "y": 0.4291,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "Delta Air Lines"
+  },
+  {
+   "x": 0.67,
+   "y": 0.3359,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "Coca-Cola"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4227,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4227,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "711"
+  },
+  {
+   "x": 0.4053,
+   "y": 0.3976,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "7-Eleven, Inc."
+  },
+  {
+   "x": 0.4053,
+   "y": 0.4115,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 0.4606,
+   "y": 0.4114,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "The Home Depot"
+  },
+  {
+   "x": 0.4601,
+   "y": 0.4322,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "Piedmont Coffee Co"
+  },
+  {
+   "x": 0.5015,
+   "y": 0.4672,
+   "band": "auto_new",
+   "reason": "nothing close enough",
+   "name": "Chick-fil-A",
+   "matched": "Blue Heron Analytics"
+  },
+  {
+   "x": 1.0,
+   "y": 0.8599,
+   "band": "review",
+   "reason": "review_weak_address",
+   "name": "7-Eleven",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 0.8599,
+   "band": "review",
+   "reason": "review_weak_address",
+   "name": "7-Eleven",
+   "matched": "7-Eleven"
+  },
+  {
+   "x": 1.0,
+   "y": 0.8599,
+   "band": "review",
+   "reason": "review_weak_address",
+   "name": "7-Eleven",
+   "matched": "711"
+  },
+  {
+   "x": 1.0,
+   "y": 0.8648,
+   "band": "review",
+   "reason": "review_weak_address",
+   "name": "7-Eleven",
+   "matched": "7-Eleven, Inc."
+  },
+  {
+   "x": 1.0,
+   "y": 0.3547,
+   "band": "review",
+   "reason": "review_hard_key_only",
+   "name": "Chick-fil-A",
+   "matched": "Chick-fil-A"
+  }
+ ],
  "cutoffs": [
   {
    "band": "review_weak_address",

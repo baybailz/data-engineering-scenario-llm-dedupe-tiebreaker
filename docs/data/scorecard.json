@@ -1,24 +1,87 @@
 {
  "model": "qwen2.5:3b",
  "prompt_version": "ca0fe08f9c5f",
- "review_pairs": 0,
- "labelled": 0,
- "answered": 0,
- "abstained": 0,
- "needs_human_rate": null,
- "true_positive": 0,
+ "review_pairs": 5,
+ "labelled": 5,
+ "answered": 2,
+ "abstained": 3,
+ "needs_human_rate": 0.6,
+ "true_positive": 1,
  "false_positive": 0,
  "false_negative": 0,
- "true_negative": 0,
- "precision": null,
- "recall": null,
- "f1": null,
- "avg_latency_ms": null,
- "seconds_last_run": 0.0,
- "asked_last_run": 0,
+ "true_negative": 1,
+ "precision": 1.0,
+ "recall": 1.0,
+ "f1": 1.0,
+ "avg_latency_ms": 10760,
+ "seconds_last_run": 53.8,
+ "asked_last_run": 5,
  "counterfactual": {
-  "records_admitted": 0,
-  "companies": []
+  "records_admitted": 1,
+  "companies": [
+   "Chick-fil-A"
+  ]
  },
- "pairs": []
+ "pairs": [
+  {
+   "pair_key": "list_a-004~1",
+   "company_name": "7-Eleven",
+   "matched_name": "7-Eleven",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "new",
+   "confidence": 0.8,
+   "reason": "The addresses are on different streets within the same city, which indicates different locations.",
+   "decided_by": "llm",
+   "why": "Same brand, 1234 Peachtree St SE against 218 Peachtree St NW. Different street number, different store."
+  },
+  {
+   "pair_key": "list_a-004~list_a-001",
+   "company_name": "7-Eleven",
+   "matched_name": "7-Eleven",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "needs_human",
+   "confidence": 0.6,
+   "reason": "The records are from the same company but the locations are different. The street addresses are on different streets, but the zip code is the same. The phone number and website are the same, which is strong evidence of the same company, but",
+   "decided_by": "llm",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-004~list_a-002",
+   "company_name": "7-Eleven",
+   "matched_name": "711",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "needs_human",
+   "confidence": 0.6,
+   "reason": "The records have different names (7-Eleven and 711), which suggests they might be different companies.",
+   "decided_by": "llm",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-004~list_a-003",
+   "company_name": "7-Eleven",
+   "matched_name": "7-Eleven, Inc.",
+   "band_reason": "review_weak_address",
+   "truth": "new",
+   "verdict": "needs_human",
+   "confidence": 0.6,
+   "reason": "The records are from the same company but the locations are different. However, the address format and the presence of a PO box/suite/cross street are not consistent.",
+   "decided_by": "llm",
+   "why": "Different street number on the same street name. A second location."
+  },
+  {
+   "pair_key": "list_a-008~4",
+   "company_name": "Chick-fil-A",
+   "matched_name": "Chick-fil-A",
+   "band_reason": "review_hard_key_only",
+   "truth": "duplicate",
+   "verdict": "duplicate",
+   "confidence": 0.9,
+   "reason": "Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",
+   "decided_by": "llm",
+   "why": "Same company name, same phone, same domain, same zip. A PO box is a mailing address, not a second restaurant."
+  }
+ ]
 }

@@ -1,1 +1,6 @@
 pair_key,verdict,confidence,reason,model,prompt_version,latency_ms,decided_at
+list_a-004~1,new,0.8,"The addresses are on different streets within the same city, which indicates different locations.",qwen2.5:3b,ca0fe08f9c5f,18029,2026-08-21T19:59:17+00:00
+list_a-004~list_a-001,needs_human,0.6,"The records are from the same company but the locations are different. The street addresses are on different streets, but the zip code is the same. The phone number and website are the same, which is strong evidence of the same company, but",qwen2.5:3b,ca0fe08f9c5f,9709,2026-08-21T19:59:26+00:00
+list_a-004~list_a-002,needs_human,0.6,"The records have different names (7-Eleven and 711), which suggests they might be different companies.",qwen2.5:3b,ca0fe08f9c5f,7438,2026-08-21T19:59:34+00:00
+list_a-004~list_a-003,needs_human,0.6,"The records are from the same company but the locations are different. However, the address format and the presence of a PO box/suite/cross street are not consistent.",qwen2.5:3b,ca0fe08f9c5f,7750,2026-08-21T19:59:42+00:00
+list_a-008~4,duplicate,0.9,"Both records have the same company name, phone number, and website, and the address information differs only by street number, which is acceptable for the same company in the same city.",qwen2.5:3b,ca0fe08f9c5f,10875,2026-08-21T19:59:53+00:00

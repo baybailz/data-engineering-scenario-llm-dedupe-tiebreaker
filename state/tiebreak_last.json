@@ -1,9 +1,13 @@
 {
- "asked": 0,
+ "asked": 5,
  "cached": 0,
- "review_pairs": 0,
- "seconds": 0.0,
- "verdicts": {},
+ "review_pairs": 5,
+ "seconds": 53.8,
+ "verdicts": {
+  "new": 1,
+  "needs_human": 3,
+  "duplicate": 1
+ },
  "model": "qwen2.5:3b",
  "prompt_version": "ca0fe08f9c5f"
 }

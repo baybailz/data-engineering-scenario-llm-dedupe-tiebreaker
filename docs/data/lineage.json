@@ -103,12 +103,6 @@
    "path": "seeds/purchased_company.csv"
   },
   {
-   "id": "llm_verdict",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/llm_verdict.csv"
-  },
-  {
    "id": "crm_company",
    "layer": "seed",
    "type": "seed",
@@ -119,6 +113,12 @@
    "layer": "seed",
    "type": "seed",
    "path": "seeds/steward_verdict.csv"
+  },
+  {
+   "id": "llm_verdict",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/llm_verdict.csv"
   }
  ],
  "edges": [
