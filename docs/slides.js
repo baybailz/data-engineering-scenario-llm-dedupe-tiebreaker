@@ -383,11 +383,7 @@ window.SLIDES = [
         <span class="schip">duckdb</span><span class="schip">github actions</span>
         <span class="schip">ollama · qwen2.5:3b</span>
       </div>
-      <p class="lead">A deterministic matcher already imports company lists without creating
-        duplicates. On a handful of pairs it is wrong to be confident: a PO box instead of a
-        street, the same door under a second trading name, the same brand two miles away. Those
-        go to a 3B model running free on the CI runner. Every verdict is stored with its
-        reason.</p>
+      <div class="whw"><span class="whw-k">What</span><span>The company matcher is sure about most pairs. On a few it should not be: a PO box versus a street, a second trading name, the same brand two miles away.</span><span class="whw-k">How</span><span>Rules decide the clear cases. Only the murky pairs go to a small language model, which answers duplicate, new, or ask a human, with a reason. Every answer is stored and scored against known truth.</span><span class="whw-k">Why</span><span>It shows where a language model belongs in a data pipeline: as a tiebreaker with an audit trail, not as the decider. And it runs free.</span></div>
       <div class="byline">${S.esc(S.CFG.author)}</div>
     </div>`;}},
 
