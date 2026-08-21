@@ -70,7 +70,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .tryrow .spacer{flex:1}
 </style>`);
 
-let BANDS = null, TB = null, SC = null, EX = null;
+let BANDS = null, TB = null, SC = null, EX = null, PUBLISHED = null;
 const grab = (name, set) => fetch(`data/${name}?t=${Date.now()}`, {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null).then(d => {set(d); S.render();}).catch(() => {});
 /* Re-fetched after every run: panels.js calls this from afterRun, since the
@@ -80,6 +80,7 @@ window.reloadScenarioData = () => {
   grab('tiebreak.json', d => TB = d);
   grab('scorecard.json', d => SC = d);
   grab('try_examples.json', d => {EX = d; useExamples();});
+  grab('try_verdict.json', d => PUBLISHED = d);
 };
 window.reloadScenarioData();
 
@@ -209,6 +210,7 @@ function tryAskHtml(){
       ${result.is_candidate ? 'The rules settle this pair' : 'No blocking key agrees, so the pair is never scored'}
       · <span class="mono">${S.esc(result.band_reason)}</span>.</span></div>`;
   }
+  const answer = TRY.verdict || publishedVerdict();
   const busy = TRY.status && !TRY.verdict;
   const ci = S.token()
     ? `<button class="btn btn-primary" data-try-ci ${busy ? 'disabled' : ''}>Ask the model on CI
@@ -221,7 +223,17 @@ function tryAskHtml(){
         ? `CI runs ${S.esc(TB?.model || 'qwen2.5:3b')} on the runner and commits the answer.`
         : 'Nothing downloads until you press it.'}</span></div>
     ${TRY.status ? `<div class="trysay">${S.esc(TRY.status)}</div>` : ''}
-    ${TRY.verdict ? verdictCard(TRY.verdict) : ''}`;
+    ${answer ? verdictCard(answer) : ''}`;
+}
+
+/* The last pair the pipeline was asked about from this widget. If it is the
+   pair on screen, the answer is already published and there is nothing to ask. */
+const sameRecord = (left, right) => !!left && !!right
+  && TRY_FIELDS.every(([field]) => (left[field] ?? '') === (right[field] ?? ''));
+function publishedVerdict(){
+  if (!PUBLISHED) return null;
+  if (!sameRecord(PUBLISHED.record_a, TRY.a) || !sameRecord(PUBLISHED.record_b, TRY.b)) return null;
+  return {...PUBLISHED, source: `${PUBLISHED.model} on the CI runner`};
 }
 
 const VB = {duplicate: 'b-dup', new: 'b-new', needs_human: 'b-hold'};
