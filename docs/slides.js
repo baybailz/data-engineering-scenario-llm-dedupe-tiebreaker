@@ -93,10 +93,10 @@ window.SLIDES = [
         <span class="schip">ollama · qwen2.5:3b</span>
       </div>
       <p class="lead">A deterministic matcher already imports company lists without creating
-        duplicates. It is confident about most pairs and wrong to be confident about the rest:
-        a PO box instead of a street, the same door under a second trading name, the same brand
-        two miles away. Those pairs go to a 3B model running free on the CI runner. Every verdict
-        it gives is stored with its reason, and it never overrules a rule.</p>
+        duplicates. On a handful of pairs it is wrong to be confident: a PO box instead of a
+        street, the same door under a second trading name, the same brand two miles away. Those
+        go to a 3B model running free on the CI runner. Every verdict is stored with its
+        reason.</p>
       <div class="byline">${S.esc(S.CFG.author)}</div>
     </div>`;}},
 
@@ -104,19 +104,17 @@ window.SLIDES = [
     return `<h2>Assumptions &amp; strategy</h2>
       <div class="ptsec">What I assumed</div>
       <ul class="pointlist">
-        <li><span class="pt">1</span><span><b>Rules first.</b> The deterministic matcher keeps
-          every pair it can decide. The model is only offered the band the scores cannot
-          settle.</span></li>
-        <li><span class="pt">2</span><span><b>The model never overrides a rule.</b> A pair in
-          ${m('auto_duplicate')} or ${m('auto_new')} is never sent, and a singular test fails the
-          build if one is.</span></li>
+        <li><span class="pt">1</span><span><b>Rules first.</b> The matcher keeps every pair it can
+          decide; the model is offered only the band the scores cannot settle.</span></li>
+        <li><span class="pt">2</span><span><b>The model never overrides a rule.</b> Pairs in
+          ${m('auto_duplicate')} and ${m('auto_new')} are never sent; a test fails the build if
+          one is.</span></li>
         <li><span class="pt">3</span><span><b>needs_human is a valid answer.</b> A shrug parks the
-          record in a queue. It is not imported and it is not thrown away.</span></li>
+          record in a queue: not imported, not thrown away.</span></li>
         <li><span class="pt">4</span><span><b>Every call is audited.</b> Verdict, confidence,
           reason, model, prompt version and latency land in ${m('dim_llm_verdict')}.</span></li>
         <li><span class="pt">5</span><span><b>The model runs free on the CI runner.</b> Ollama on
-          ubuntu-latest, weights cached between runs. No key, no vendor, no per-call
-          cost.</span></li>
+          ubuntu-latest, weights cached between runs, no key and no per-call cost.</span></li>
       </ul>
       <div class="ptsec">How I built it</div>
       <ul class="pointlist">
@@ -137,7 +135,7 @@ window.SLIDES = [
       <p class="lead">One dispatch, five steps: Python lands the file, dbt builds the review
         band, ${m('tiebreak.py')} asks the local model about that band and writes the verdicts
         back as a seed, dbt builds everything downstream on them, and the results are committed
-        as JSON. The second build exists because the first one is what tells us what to ask.</p>
+        as JSON. The second build exists because the first one tells us what to ask.</p>
       <div class="diagram" style="position:relative">
         ${S.isNarrow() ? S.archFlow() : S.svgArch()}
         ${S.isNarrow() ? '' : `<button class="zoombtn" id="archZoomBtn">${
@@ -178,7 +176,7 @@ window.SLIDES = [
     return `<h2>Where the rules stop</h2>
       <p class="lead">Every candidate pair, name similarity against address similarity.
         Grey is decided: ${counts.auto_duplicate || 0} duplicates, ${counts.auto_new || 0} clearly
-        unrelated. Amber is the ${counts.review || 0} pairs the scores do not settle — the cutoffs
+        unrelated. Amber is the ${counts.review || 0} pairs the scores do not settle. The cutoffs
         are the dashed lines, and they are rows in ${m('seeds/match_band.csv')}, not
         constants in SQL.</p>
       <div class="bandwrap">${bandScatter()}</div>
@@ -220,13 +218,12 @@ window.SLIDES = [
       ${S.codePanel('scripts/tiebreak.py · PROMPT_TEMPLATE',
         `version ${TB.version || '—'}`, TB.template, 'py', 320)}
       <ul class="bullets">
-        <li><b>Structured output.</b> ${m('format: "json"')} plus a strict parser. An answer that
-          is not an object with a verdict we recognise is not an answer: one retry, then
-          ${m('needs_human')}.</li>
+        <li><b>Structured output.</b> ${m('format: "json"')} plus a strict parser: an answer
+          without a verdict we recognise gets one retry, then ${m('needs_human')}.</li>
         <li><b>Temperature 0, fixed seed.</b> The same pair asked twice gets the same sentence,
           so a verdict on the page is reproducible from the repository.</li>
         <li><b>Every verdict is stored with its reason.</b> Confidence, model tag, prompt version
-          and latency go with it. A verdict nobody can explain is not shippable.</li>
+          and latency go with it.</li>
       </ul>`;}},
 
   {id:'scorecard', kicker:'THE RESULT · THE SCORECARD', render(){
@@ -237,9 +234,9 @@ window.SLIDES = [
     const admitted = SC.counterfactual.records_admitted;
     return `<h2>The scorecard</h2>
       <p class="lead">${S.esc(SC.model || 'The model')} against
-        ${m('golden/review_pairs.json')}, a true label written by hand for every pair in the
-        review band. Positive class is ${m('duplicate')}: the expensive mistake is letting one
-        into master data.</p>
+        ${m('golden/review_pairs.json')}, a hand-written true label for every review pair.
+        Positive class is ${m('duplicate')}: the expensive mistake is letting one into master
+        data.</p>
       <div class="kpirow" style="border:1px solid var(--border);border-radius:14px">
         ${kpi(num(SC.precision), 'precision', `${SC.false_positive} false positives`)}
         ${kpi(num(SC.recall), 'recall', `${SC.true_positive} of ${SC.true_positive + SC.false_negative} real duplicates`)}
@@ -249,18 +246,13 @@ window.SLIDES = [
         ${kpi(`${SC.seconds_last_run ?? '—'} s`, 'last run',
           `${SC.asked_last_run ?? 0} calls at ${SC.tok_per_s ?? '—'} tok/s`)}
       </div>
-      <p class="lead" style="margin-top:18px"><b>The counterfactual.</b> Rules alone treat the
-        whole review band as new and import it. On this data that admits
-        <b>${admitted}</b> duplicate ${admitted === 1 ? 'company' : 'companies'} into master
-        data${SC.counterfactual.companies.length
-          ? ` — ${S.esc(SC.counterfactual.companies.join(', '))}` : ''}. The model caught
-        ${SC.true_positive} of them and got ${SC.false_positive + SC.false_negative} pairs wrong.</p>
-      <p class="lead"><b>Being honest about a 3B model on CPU.</b> ${SC.review_pairs} labelled
-        pairs is a golden set, not a benchmark, and a perfect score on it means the band is
-        narrow, not that the model is clever. It abstains on
-        ${Math.round((SC.needs_human_rate || 0) * 100)}% of the band, which is the point rather
-        than a defect: those records are held, not guessed at. It generates at
-        ${SC.tok_per_s ?? '—'} tokens a second on the free runner and clears the band in
-        ${SC.seconds_last_run ?? '—'} seconds. It is a tiebreaker. The matching is still the
-        rules' job.</p>`;}},
+      <p class="lead" style="margin-top:18px"><b>The counterfactual.</b> Rules alone import the
+        whole review band as new. That admits <b>${admitted}</b> duplicate
+        ${admitted === 1 ? 'company' : 'companies'} into master data${SC.counterfactual.companies.length
+          ? `: ${S.esc(SC.counterfactual.companies.join(', '))}` : ''}. The model caught
+        ${SC.true_positive} and got ${SC.false_positive + SC.false_negative} pairs wrong.</p>
+      <p class="lead"><b>${SC.review_pairs} labelled pairs is a golden set, not a benchmark.</b>
+        A perfect score means the band is narrow. The model abstains on
+        ${Math.round((SC.needs_human_rate || 0) * 100)}% of it: those records are held, not
+        guessed at. Matching is still the rules' job.</p>`;}},
 ];
