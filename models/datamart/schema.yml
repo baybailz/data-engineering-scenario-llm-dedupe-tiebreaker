@@ -3,12 +3,7 @@
 version: 2
 
 models:
-  - name: dm_naive_import
-    description: >
-      The naive import: master data and purchased data unioned with no
-      matching. What the CRM would look like if the lists were loaded as-is.
-    columns:
-      - name: company_name
+  - name: company_name
         tests: [not_null]
       - name: source
         tests: [not_null]
